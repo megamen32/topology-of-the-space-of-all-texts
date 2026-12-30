@@ -108,3 +108,10 @@ h3{font:30px Babel;margin:36px 0 12px}
 #outcome button{color:var(--gold)}
 #outcome div{width:var(--extent);height:4px;background:var(--gold);margin-bottom:20px;animation:grow .8s both;transform-origin:left}
 #outcome div:last-of-type{background:#90aeba}
+#openings{max-height:56vh;overflow:auto;margin:16px 0}
+#openings button{display:block;font:19px/1.5 Babel;text-align:left;width:100%;border-bottom:1px solid var(--hair)}
+#neural{margin-top:22px}
+#neural p,#progress{font-size:15px;max-width:none;white-space:pre-line}
+#neuralText{border:1px solid var(--hair);padding:16px}
+#neural .row{margin:16px 0}
+#progress{color:var(--gold)}

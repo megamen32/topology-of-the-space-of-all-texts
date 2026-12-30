@@ -2,9 +2,9 @@
 
 [Читать и искать](https://all.bezrabotnyi.com/#library) · [Математика в движении](https://all.bezrabotnyi.com/algorithm.html) · [Проверить модель](https://all.bezrabotnyi.com/#challenge)
 
-**Вавилон I** упорядочивает 256⁴⁰⁹⁶ страниц по числу промахов предсказателя. WebAssembly исполняет модель троек с опорой на 101 учебную страницу. Веса Qwen и GPU для чтения не нужны. Номер из этого издания относится только к нему. Чем меньше промахов, тем раньше страница. Это не гарантирует осмысленности.
+**Вавилон II** упорядочивает 256⁴⁰⁹⁶ страниц по предсказуемости знаков. Для первых 128 страниц порядок уточняет dpp-gpt V2.25 Base, оценивая каждый абзац. [Первая сотня](https://all.bezrabotnyi.com/#hundred) · [Проверка своей фразы нейросетью](https://all.bezrabotnyi.com/#neural) · [Первое издание](https://all.bezrabotnyi.com/v1.html#library)
 
-Запуск из корня репозитория — `python3 -m http.server 8000 --directory site`. Откройте [локальную библиотеку](http://localhost:8000/). [Устройство издания и проверки](docs/wasm.md)
+Запуск из корня репозитория — `bash scripts/fetch-dpp.sh && python3 -m http.server 8000 --directory site`. Откройте [локальную библиотеку](http://localhost:8000/). [Устройство издания и проверки](docs/wasm.md)
 
 ## Прежние издания Qwen
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <script data-site-id="29">
+// Keep only the referring origin; the original referrer may contain private data.
+(() => {
+  try {
+    if(location.hash.startsWith('#v1-')) return
+    const siteId = document.currentScript.dataset.siteId;
+    if (!/^\d+$/.test(siteId)) return;
+    const origin = document.referrer ? new URL(document.referrer).origin : '';
+    Object.defineProperty(document, 'referrer', {configurable: true, get: () => origin === 'null' ? '' : origin});
+    const script = document.createElement('script');
+    script.src = `https://rybbit.bezrabotnyi.com/api/script.js?siteId=${siteId}`;
+    script.async = false;
+    document.head.appendChild(script);
+  } catch {
+    // Fail closed rather than send an unsanitized referrer.
+  }
+})();
+
+</script>
+<script>
+// Only known campaign labels are sent; arbitrary query parameters stay in the browser.
+window.addEventListener('load', () => {
+  const query = new URLSearchParams(window.location.search);
+  const allowed = {
+    source: ['github', 'telegram', 'newsletter', 'search', 'google', 'bing', 'youtube', 'reddit', 'twitter', 'x', 'vk', 'habr',
+      'AI_Battle', 'Codex-Chrome-Extension', 'LastHumanCommit', 'SmartNotesNotify', 'WhisperServer',
+      'abyss-frontiers-octobox-prototype', 'agent-herder', 'ai-race', 'autopost_telegram_vk_max',
+      'babel-ru-github-pages', 'bookstream', 'car-vs-taxi', 'chatgpt-multi', 'contribution-ledger',
+      'docbench', 'fluentity', 'focus-group', 'fpg-grants-analytics', 'gender_simulation',
+      'git-private2public', 'glm53', 'gptadmin_opensource', 'noticeplace', 'peewee-sqlite-jsonfield',
+      'tg-convert', 'tg-format-bot-vercel', 'topology-of-the-space-of-all-texts', 'universal-userio'],
+    medium: ['oss', 'social', 'referral', 'email', 'organic'],
+    campaign: ['install', 'release', 'docs'],
+  };
+  const properties = Object.fromEntries(Object.entries(allowed).flatMap(([key, values]) => {
+    const value = query.get(`utm_${key}`);
+    return values.includes(value) ? [[key, value]] : [];
+  }));
+  if (Object.keys(properties).length) window.rybbit?.event('campaign', properties);
+});
+
+</script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Вавилон · Библиотека всех текстов</title><link rel="stylesheet" href="assets/eternity.css"></head><body>
+<header><a class="brand" href="./"><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 32V20Q2 7 20 2Q38 7 38 20V32L20 42Z M7 32V20Q7 11 20 6Q33 11 33 20V32L20 38Z M12 30V20Q12 14 20 11Q28 14 28 20V30L20 34Z M20 34V18M16 23L20 18L24 23"/></svg>Вавилон</a><nav><a href="./#library">Библиотека</a><a href="algorithm.html">Как это работает</a><a class="wide" href="archive.html">Архив</a></nav></header>
+<main>
+<section class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="intro">
+<small>Библиотека всех текстов</small>
+<h1>Всё, что вы<br>когда-либо напишете,<br><em>уже существует.</em></h1>
+<p>Ваше завтрашнее сообщение. Последняя фраза последней книги на Земле. Даже эта строка. У каждой уже есть свой номер.</p>
+<div class="row"><a class="primary" href="#library">Найти свой текст <span>↓</span></a><a class="link" href="https://libraryofbabel.info/">Оригинал Library of Babel ↗</a></div>
+</div>
+<div class="legend"><span>256 знаков</span><i></i><span>4096 позиций</span><i></i><span>2<sup>32768</sup> страниц</span></div>
+</section>
+<section class="split">
+<div><small>01 &nbsp; / &nbsp; Замысел</small>
+<h2>Как найти смысл<br><em>среди шума?</em></h2>
+<p>Соберите все строки длиной 4096 знаков из одного алфавита. Любой длинный текст можно разложить на такие страницы. Но откройте случайную, и вы почти наверняка увидите абракадабру.</p>
+<p>Мы поменяли порядок. Чем чаще модель угадывает следующий знак, тем раньше стоит страница. Шум остался, но теперь к знакомой речи есть короткий путь.</p>
+<a class="link" href="algorithm.html">Увидеть алгоритм в движении →</a></div>
+<div class="sample"><small id="sampleLabel">Случайная страница</small><div id="noise"></div><button id="switch">Показать начало библиотеки →</button></div>
+</section>
+<a href="algorithm.html#scale" class="scale"><small>02 &nbsp; / &nbsp; Масштаб</small>
+<h2>Во Вселенной <em>не хватит атомов</em><br>даже для закладок.</h2>
+<div class="bar short"></div><p>≈ 10<sup>80</sup> атомов в наблюдаемой Вселенной</p>
+<div class="bar"></div><p>≈ 1,42 × 10<sup>9864</sup> страниц в библиотеке</p>
+<span class="link">Сравнить время перебора с возрастом Вселенной →</span></a>
+<section id="library">
+<small>03 &nbsp; / &nbsp; Читальный зал</small>
+<h2>Откройте <em>свою страницу</em></h2>
+<div class="tabs"><button id="byText" aria-pressed="true">По тексту</button><button id="byRank" aria-pressed="false">По номеру</button></div>
+<form><textarea aria-label="Текст или номер" rows="3" placeholder="Напишите фразу, которую ещё никто не произносил…"></textarea>
+<div class="row"><span id="hint"></span><button class="primary" id="go">Найти страницу →</button></div></form>
+<p role="status">Загружаем локальную модель…</p>
+<div class="depth"><label for="depth">От прогноза к шуму</label><output id="amount"></output>
+<input id="depth" type="range" min="0" max="4094" value="0">
+<div class="row"><button data-k="0">Без поправок</button><button data-k="16">16</button><button data-k="256">256</button><button data-k="2048">2048</button><button data-k="4094">Все 4094</button></div>
+</div>
+<article>
+<div class="row"><button id="prev" aria-label="Предыдущий номер">←</button><strong id="number"></strong><button id="next" aria-label="Следующий номер">→</button></div>
+<div id="paper" tabindex="0"></div>
+<div id="score"></div>
+</article>
+<div class="row tools"><button id="early">Из первых 101</button><button id="random">Случайная</button><button id="copy">Скопировать номер</button><button id="share">Ссылка</button><button id="save">Скачать текст</button></div>
+<details><summary>Полный номер и алфавит издания</summary><code id="full"></code><code id="letters"></code></details>
+<details id="challenge"><summary>Опыт · модель отличит фразу от её перевёртыша?</summary>
+<p>Перевернём порядок знаков и найдём оба адреса. У текста с меньшим числом промахов гарантированно меньше номер. Пробелы справа добавляются после переворота.</p>
+<textarea id="phrase" rows="2" aria-label="Фраза для опыта">Сегодня за окном тихо падал снег. В доме напротив погас свет.</textarea>
+<div class="row"><button id="compare" class="primary">Сравнить</button><button id="counter">Показать контрпример</button></div>
+<div id="outcome" aria-live="polite"></div></details>
+<p>Вавилон I · WASM. Номера от 0 до 100 воспроизводят учебные страницы Qwen3.5. Дальше встречаются их вариации и повторы. Модель измеряет предсказуемость, связность текста оцениваете вы. Поиск вычисляет номер целой страницы прямо в браузере.</p>
+</section>
+</main>
+<footer><a href="algorithm.html">Математика</a><a href="search.html">Прежние номера Qwen</a><a href="archive.html">Архив опытов</a><a href="https://github.com/megamen32/topology-of-the-space-of-all-texts">Исходный код ↗</a></footer>
+<script type="module" src="assets/hall.mjs"></script></body></html>

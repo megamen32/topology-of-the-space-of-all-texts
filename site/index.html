@@ -5,7 +5,8 @@
 // Keep only the referring origin; the original referrer may contain private data.
 (() => {
   try {
-    if(location.hash.startsWith('#v1-')) return
+    if(location.hash.startsWith('#v1-')){ location.replace('v1.html'+location.hash); return }
+    if(location.hash.startsWith('#v2-')) return
     const siteId = document.currentScript.dataset.siteId;
     if (!/^\d+$/.test(siteId)) return;
     const origin = document.referrer ? new URL(document.referrer).origin : '';
@@ -62,7 +63,7 @@ window.addEventListener('load', () => {
 <div><small>01 &nbsp; / &nbsp; Замысел</small>
 <h2>Как найти смысл<br><em>среди шума?</em></h2>
 <p>Соберите все строки длиной 4096 знаков из одного алфавита. Любой длинный текст можно разложить на такие страницы. Но откройте случайную, и вы почти наверняка увидите абракадабру.</p>
-<p>Мы поменяли порядок. Чем чаще модель угадывает следующий знак, тем раньше стоит страница. Шум остался, но теперь к знакомой речи есть короткий путь.</p>
+<p>Мы поменяли порядок. Каждый новый знак мы оцениваем по тексту перед ним. Чем вероятнее вся последовательность по нашей модели, тем раньше она стоит. Шум остался, но теперь к знакомой речи есть короткий путь.</p>
 <a class="link" href="algorithm.html">Увидеть алгоритм в движении →</a></div>
 <div class="sample"><small id="sampleLabel">Случайная страница</small><div id="noise"></div><button id="switch">Показать начало библиотеки →</button></div>
 </section>
@@ -78,24 +79,31 @@ window.addEventListener('load', () => {
 <form><textarea aria-label="Текст или номер" rows="3" placeholder="Напишите фразу, которую ещё никто не произносил…"></textarea>
 <div class="row"><span id="hint"></span><button class="primary" id="go">Найти страницу →</button></div></form>
 <p role="status">Загружаем локальную модель…</p>
-<div class="depth"><label for="depth">От прогноза к шуму</label><output id="amount"></output>
-<input id="depth" type="range" min="0" max="4094" value="0">
-<div class="row"><button data-k="0">Без поправок</button><button data-k="16">16</button><button data-k="256">256</button><button data-k="2048">2048</button><button data-k="4094">Все 4094</button></div>
+<div class="depth"><label for="depth">Неожиданность страницы</label><output id="amount"></output>
+<input id="depth" type="range" min="0" max="32761" value="0">
+<div class="row"><button data-k="0">Начало</button><button data-k="64">64</button><button data-k="2350">2350</button><button data-k="16380">16 380</button><button data-k="32761">Максимум</button></div>
 </div>
 <article>
 <div class="row"><button id="prev" aria-label="Предыдущий номер">←</button><strong id="number"></strong><button id="next" aria-label="Следующий номер">→</button></div>
 <div id="paper" tabindex="0"></div>
 <div id="score"></div>
 </article>
-<div class="row tools"><button id="early">Из первых 101</button><button id="random">Случайная</button><button id="copy">Скопировать номер</button><button id="share">Ссылка</button><button id="save">Скачать текст</button></div>
+<div class="row tools"><button id="early">Из первой сотни</button><button id="random">Случайная</button><button id="copy">Скопировать номер</button><button id="share">Ссылка</button><button id="save">Скачать текст</button></div>
 <details><summary>Полный номер и алфавит издания</summary><code id="full"></code><code id="letters"></code></details>
 <details id="challenge"><summary>Опыт · модель отличит фразу от её перевёртыша?</summary>
-<p>Перевернём порядок знаков и найдём оба адреса. У текста с меньшим числом промахов гарантированно меньше номер. Пробелы справа добавляются после переворота.</p>
+<p>Перевернём порядок знаков и найдём оба адреса. У текста с меньшей суммой штрафов гарантированно меньше номер. Пробелы справа добавляются после переворота.</p>
 <textarea id="phrase" rows="2" aria-label="Фраза для опыта">Сегодня за окном тихо падал снег. В доме напротив погас свет.</textarea>
 <div class="row"><button id="compare" class="primary">Сравнить</button><button id="counter">Показать контрпример</button></div>
 <div id="outcome" aria-live="polite"></div></details>
-<p>Вавилон I · WASM. Номера от 0 до 100 воспроизводят учебные страницы Qwen3.5. Дальше встречаются их вариации и повторы. Модель измеряет предсказуемость, связность текста оцениваете вы. Поиск вычисляет номер целой страницы прямо в браузере.</p>
+<details id="hundred"><summary>Все первые 100 страниц · открыть по первой строке</summary><div id="openings"></div></details>
+<details id="neural"><summary>Опыт · как нейросеть читает вашу фразу</summary>
+<p>Полная <a class="link" href="https://huggingface.co/dikiyplayerpig/dpp-gpt-V2.25-base-260m">dpp-gpt V2.25 Base ↗</a> загружается по кнопке. Около 186 МБ вместе с движком. Текст остаётся в браузере.</p>
+<textarea id="neuralText" rows="2" aria-label="Текст для нейросети">Над городом уже светало, когда я подошёл к окну.</textarea>
+<div class="row"><button id="evaluate" class="primary">Сравнить порядок слов</button><button id="analyzePage">Оценить открытую страницу</button><button hidden id="stop">Остановить</button></div>
+<div id="progress" role="status"></div>
+<p>На каждом шаге модель оценивает вероятность фактического токена. Чем меньше бит на одинаковый объём текста, тем легче его предсказать. Перед каждым абзацем контекст обнуляется. Полная страница может занять несколько минут.</p></details>
+<p>Вавилон II · WASM. В начале лежат сборники миниатюр. Начала и порядок фрагментов меняются, отдельные абзацы могут повторяться. Читалка использует компактную модель продолжений по русской прозе и прогнозам dpp-gpt. В первом ряду порядок уточняет сама нейросеть. Поиск работает на вашем устройстве.</p>
 </section>
 </main>
-<footer><a href="algorithm.html">Математика</a><a href="search.html">Прежние номера Qwen</a><a href="archive.html">Архив опытов</a><a href="https://github.com/megamen32/topology-of-the-space-of-all-texts">Исходный код ↗</a></footer>
-<script type="module" src="assets/hall.mjs"></script></body></html>
+<footer><a href="algorithm.html">Математика</a><a href="v1.html#library">Вавилон I</a><a href="search.html">Номера Qwen</a><a href="archive.html">Архив опытов</a><a href="https://github.com/megamen32/topology-of-the-space-of-all-texts">Исходный код ↗</a></footer>
+<script type="module" src="assets/hall2.mjs"></script></body></html>

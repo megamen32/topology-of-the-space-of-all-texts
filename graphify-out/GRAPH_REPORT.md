@@ -1,22 +1,22 @@
 # Graph Report - babel-experiments  (2026-12-30)
 
 ## Corpus Check
-- 215 files · ~4,664,033 words
+- 232 files · ~4,677,292 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 27 file(s) not represented in the graph (top: .jsonl 6, (none) 4, .nginx 4)
+- Unclassified: 30 file(s) not represented in the graph (top: .jsonl 6, (none) 4, .nginx 4)
 
 ## Summary
-- 1538 nodes · 2828 edges · 143 communities (92 shown, 51 thin omitted)
-- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 91 edges (avg confidence: 0.9)
+- 1734 nodes · 3202 edges · 148 communities (97 shown, 51 thin omitted)
+- Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 98 edges (avg confidence: 0.89)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f6148591`
+- Built from commit: `8bde0e87`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- ClusterRanker
+- RawClusterRanker
 - backend_app.py
 - app.js
 - library.js
@@ -30,7 +30,7 @@
 - production_scale_hierarchical_enumerator_design.md
 - hierarchical_student_system.md
 - generate.js
-- student_rank_exact_mvp.py
+- ExactStudentRanker
 - hierarchical_student_completion_roadmap.md
 - MVP 3 / MVP 4: token automaton and discretized transformer
 - Emergent Structure and Next Steps
@@ -41,17 +41,17 @@
 - run_pipeline.sh
 - sentence_astar_frontier.py
 - analytics.js
-- hierarchical_enumerator_v1.py
-- ContextPermutationWordV1
+- sys
+- wllama-2.4.js
 - Experiment B — A* Low-Energy Frontier
 - Project Phase Summary
-- babel_shell_v1.py
+- json
 - search.js
 - README.md
 - ollama_generative_address.py
 - Legacy: class-FSM student
 - clusters.js
-- Как повторить проверки библиотеки
+- language.c
 - taskctl.sh
 - Этапы научной работы
 - Counting Infinity — Experiments
@@ -63,18 +63,19 @@
 - frontier.js
 - leaderboard.js
 - Babel enumerative MVP
-- argparse
+- fsm_count_1024.py
 - Библиотека Вавилона
-- pathlib
+- hall2.mjs
 - Markov Experimental Results
 - Counting Infinity
 - STAGE 5. Определение того, что должно находиться около нуля
 - Dataset source manifest
 - hall.mjs
-- qwen_reference.py
-- json
+- qwen_web_jobs.py
+- pathlib
 - Связность текста по первым адресам Babel-1
 - ReferenceUnavailable
+- test_qwen_reading.py
 - run_hierarchical_students_pipeline.sh
 - run_sentence_student_pipeline.sh
 - run_word_student_pipeline.sh
@@ -106,14 +107,14 @@
 - worklog.md
 - deploy-babel-walk.sh
 - enable-babel-walk-tls.sh
-- PageCache
-- RawClusterRanker
+- test-v2.mjs
+- measure-order.mjs
 - evaluate_babel_1_shell.py
-- HierarchicalRawRanker
+- ref_node_fs
 - ContextPermutationMarkov5
 - llm_arena_judge_v3.py
 - ReferenceEdition
-- parse_number
+- qwen_reference.py
 - Научная программа Babel-1: библиотека, у которой начало похоже на язык
 - predict.c
 - ContextPermutationV1
@@ -128,8 +129,8 @@
 - STAGE 3. Теорема о глобальном `rank/unrank`
 - STAGE 6. Проверка смыслового градиента и геометрии адресов
 - STAGE 1. Теорема о контекстной перестановочной биекции
-- ROADMAP.md
-- ollama_continuation_v3.py
+- STAGE 8. Условное расширение выразительности
+- compile.py
 - 2. Центральная математическая гипотеза
 - STAGE 0. Формализация объекта библиотеки
 - QwenPageCacheTest
@@ -137,53 +138,63 @@
 - Какая маленькая модель удерживает развязку рассказа?
 - QwenSearchSymbolsTest
 - Что открывается на восьми малых и восьми далёких адресах Qwen3
-- eval_harness_v1.py
+- evaluate_continuations.py
 - Permutation
 - proof-film.mjs
 - Слепое чтение одного контейнерного издания Qwen
-- llm_arena_judge_v2.py
+- engine
 - Издание Babel Qwen v1
 - test_qwen_reference.py
 - Текущий план
-- Вавилон I
-- STAGE 9. Масштабирование, точная арифметика и воспроизводимость
+- Вавилон II
+- ROADMAP.md
 - qwen35-reference/build.sh
 - qwen-reference/build.sh
 - qwen-reference/serve.sh
 - qwen35-reference/serve.sh
 - reader.js
+- run
 - publish-edition.sh
 - datasets.md
 - build-predict.sh
+- eval_harness_v1.py
+- FakeReferenceClient
+- rank.mjs
+- fetch-dpp.sh
+- build-language.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `HierarchicalEnumeratorV1` - 27 edges
-2. `RawClusterRanker` - 23 edges
-3. `QwenPageCacheTest` - 23 edges
-4. `BinaryShellRanker` - 21 edges
-5. `QwenJobs` - 20 edges
-6. `QwenWebTest` - 20 edges
-7. `require()` - 19 edges
-8. `ReferenceUnavailable` - 19 edges
-9. `ClusterRanker` - 18 edges
-10. `ReferenceClient` - 16 edges
+1. `checkModelLoaded()` - 31 edges
+2. `HierarchicalEnumeratorV1` - 27 edges
+3. `RawClusterRanker` - 23 edges
+4. `QwenPageCacheTest` - 23 edges
+5. `BinaryShellRanker` - 21 edges
+6. `QwenJobs` - 20 edges
+7. `QwenWebTest` - 20 edges
+8. `require()` - 19 edges
+9. `ReferenceUnavailable` - 19 edges
+10. `ClusterRanker` - 18 edges
 
 ## Surprising Connections (you probably didn't know these)
+- `Каталог и оболочки Babel-1` --references--> `ContextPermutationWordV1`  [INFERRED]
+  notes/current/architecture.md → experiments/babel_shell_v1.py
 - `Практический вывод для текущего кода` --references--> `BinaryShellRanker`  [INFERRED]
   notes/proposed/babel-1-scientific-program.md → experiments/babel_shell_v1.py
 - `E1. Латентный exact core` --references--> `BinaryShellRanker`  [INFERRED]
   notes/proposed/babel-1-work-breakdown.md → experiments/babel_shell_v1.py
-- `Каталог и оболочки Babel-1` --references--> `ContextPermutationWordV1`  [INFERRED]
-  notes/current/architecture.md → experiments/babel_shell_v1.py
+- `Практический вывод для текущего кода` --references--> `ContextPermutationV1`  [INFERRED]
+  notes/proposed/babel-1-scientific-program.md → experiments/babel_shell_v1.py
 - `Практический вывод для текущего кода` --references--> `BabelRanker4096`  [INFERRED]
   notes/proposed/babel-1-scientific-program.md → experiments/babel_shell_v1.py
-- `E1. Латентный exact core` --references--> `BabelRanker4096`  [INFERRED]
-  notes/proposed/babel-1-work-breakdown.md → experiments/babel_shell_v1.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (143 total, 51 thin omitted)
+## Communities (148 total, 51 thin omitted)
+
+### Community 0 - "RawClusterRanker"
+Cohesion: 0.07
+Nodes (12): ClusterRanker, HierarchicalRawRanker, main(), parse_path(), RawClusterRanker, Генерация по seed, Каталог и оболочки Babel-1, Кластерные блоки (+4 more)
 
 ### Community 1 - "backend_app.py"
 Cohesion: 0.08
@@ -258,7 +269,7 @@ Cohesion: 0.20
 Nodes (9): Current architecture, Goal, How to connect, Product / architecture decisions, Student design, Teacher choice, Why finite student, Why this matters (+1 more)
 
 ### Community 21 - "fsm_poly_count.py"
-Cohesion: 0.36
+Cohesion: 0.42
 Nodes (7): conv(), human_int(), main(), mat_mul(), run(), trim_poly(), vec_mul()
 
 ### Community 22 - "run_pipeline.sh"
@@ -273,13 +284,9 @@ Nodes (9): enumerate_pages(), main(), detok(), generate_sentence(), main(), para
 Cohesion: 0.53
 Nodes (8): boot(), codeInfo(), esc(), fmt(), labelChar(), pct(), renderBars(), renderSummary()
 
-### Community 25 - "hierarchical_enumerator_v1.py"
-Cohesion: 0.14
-Nodes (3): write_texts(), consensus(), main()
-
-### Community 26 - "ContextPermutationWordV1"
-Cohesion: 0.21
-Nodes (7): ContextPermutationWordV1, Генерация по seed, Каталог и оболочки Babel-1, Кластерные блоки, Обычный адрес, Текущая архитектура, Эксперимент с языковой моделью
+### Community 26 - "wllama-2.4.js"
+Cohesion: 0.05
+Nodes (84): abort(), breakTokensIntoBatches(), checkModelLoaded(), clear(), computeNonCachedTokens(), constructor(), createChatCompletion(), createCompletion() (+76 more)
 
 ### Community 27 - "Experiment B — A* Low-Energy Frontier"
 Cohesion: 0.25
@@ -289,17 +296,17 @@ Nodes (7): Advantages, Algorithm, B1 result: class-FSM collapse, Disadvantages, 
 Cohesion: 0.25
 Nodes (7): Phase 1, Phase 2, Phase 3, Phase 4, Phase 5, Phase 6 (current), Project Phase Summary
 
-### Community 29 - "babel_shell_v1.py"
-Cohesion: 0.11
-Nodes (8): beam(), greedy(), load_model(), main(), state_of(), Markov5Rows, model_file(), pack()
+### Community 29 - "json"
+Cohesion: 0.08
+Nodes (5): model_file(), pack(), main(), consensus(), main()
 
 ### Community 30 - "search.js"
 Cohesion: 0.08
 Nodes (57): addressDetails, addressFormats, api(), bookActionStatus, bookStatus, byId(), changeMode(), charCount (+49 more)
 
 ### Community 32 - "ollama_generative_address.py"
-Cohesion: 0.06
-Nodes (45): GenerativeAddress, _self_test(), continuation(), opening(), canonical_json(), cold_generate(), resident(), decode() (+37 more)
+Cohesion: 0.05
+Nodes (50): GenerativeAddress, _self_test(), continuation(), opening(), compose(), escaped(), finish_word(), read_fields() (+42 more)
 
 ### Community 33 - "Legacy: class-FSM student"
 Cohesion: 0.29
@@ -309,9 +316,9 @@ Nodes (6): Current status, Legacy: class-FSM student, Replacement direction, Wha
 Cohesion: 0.62
 Nodes (6): esc(), load(), render(), showCluster(), summarizeFromMapping(), topTransitions()
 
-### Community 35 - "Как повторить проверки библиотеки"
-Cohesion: 0.50
-Nodes (4): Как повторить проверки библиотеки, Как повторить проверку сайта, Проверка Qwen3, Справка о полном порядке по стоимости
+### Community 35 - "language.c"
+Cohesion: 0.28
+Nodes (12): buffer(), code(), corpus(), get(), lookup(), mix(), offer(), predict() (+4 more)
 
 ### Community 36 - "taskctl.sh"
 Cohesion: 0.60
@@ -357,13 +364,17 @@ Nodes (5): boot(), show(), cfgName(), esc(), metricCards()
 Cohesion: 0.50
 Nodes (3): Babel enumerative MVP, Proof sketch, Run
 
-### Community 47 - "argparse"
-Cohesion: 0.27
+### Community 47 - "fsm_count_1024.py"
+Cohesion: 0.47
 Nodes (3): human_int(), main(), run()
 
 ### Community 48 - "Библиотека Вавилона"
 Cohesion: 0.22
 Nodes (9): Библиотека Вавилона, Как текст получает адрес, Карта сайта, Локальный запуск, Откуда берётся читаемое начало, Предыдущие слепые проверки, Прежние издания Qwen, Слепое чтение эталонного издания (+1 more)
+
+### Community 49 - "hall2.mjs"
+Cohesion: 0.20
+Nodes (11): canvas, ctx, evaluate(), glow(), input, obs, status, analyze() (+3 more)
 
 ### Community 50 - "Markov Experimental Results"
 Cohesion: 0.50
@@ -378,28 +389,20 @@ Cohesion: 0.13
 Nodes (15): STAGE 5. Определение того, что должно находиться около нуля, Возможное достоинство, Возможное достоинство, Гипотеза A. Вероятностный порядок, Гипотеза B. Локально-типичный порядок, Гипотеза C. Гибридный порядок, Гипотеза D. Типичная оболочка вместо минимальной энергии, Главный риск (+7 more)
 
 ### Community 54 - "hall.mjs"
-Cohesion: 0.11
-Nodes (22): canvas, ctx, glow(), input, obs, randomRank(), run(), changeLayer() (+14 more)
+Cohesion: 0.12
+Nodes (23): corpus, canvas, ctx, glow(), input, obs, randomRank(), run() (+15 more)
 
-### Community 55 - "qwen_reference.py"
-Cohesion: 0.13
-Nodes (4): PageCacheConflict, describe_rank_error(), job_result(), page_result()
+### Community 55 - "qwen_web_jobs.py"
+Cohesion: 0.12
+Nodes (5): Qwen35Client, PageCacheConflict, describe_rank_error(), job_result(), page_result()
 
 ### Community 57 - "Связность текста по первым адресам Babel-1"
 Cohesion: 0.50
 Nodes (4): Как повторить, Результаты, Связность текста по первым адресам Babel-1, Условия проверки 20 ноября 2026 года
 
 ### Community 58 - "ReferenceUnavailable"
-Cohesion: 0.14
-Nodes (5): ReferenceClient, ReferenceUnavailable, transport(), request(), FakeReferenceClient
-
-### Community 65 - "QwenJobs"
-Cohesion: 0.15
-Nodes (3): QwenJobs, FakeClient, Qwen35WebTest
-
-### Community 66 - "BabelRanker4096"
-Cohesion: 0.15
-Nodes (8): BabelRanker4096, _exhaustive_reduced_space_test(), load_prose(), main(), metrics(), raw_api_page(), run_blind(), write_fragments()
+Cohesion: 0.22
+Nodes (4): ReferenceClient, ReferenceUnavailable, transport(), request()
 
 ### Community 67 - "evaluate_reference_readability.py"
 Cohesion: 0.11
@@ -409,37 +412,45 @@ Nodes (37): address_digest(), analyze(), check_flag(), collect(), corpus_for(), 
 Cohesion: 0.33
 Nodes (6): Как номер превращается в страницу, Можно ли отдать начало библиотеки языковой модели?, Первая проверка с языковой моделью, 20 ноября 2026 года, После сравнения продолжений, Что показали ещё 16 страниц, Что уже проверено
 
-### Community 93 - "PageCache"
-Cohesion: 0.22
-Nodes (3): address_bytes(), PageCache, QwenReadingTest
+### Community 73 - "ChunkedRawCounter"
+Cohesion: 0.18
+Nodes (6): ChunkedRawCounter, main(), Как повторить проверки библиотеки, Как повторить проверку сайта, Проверка Qwen3, Справка о полном порядке по стоимости
 
-### Community 94 - "RawClusterRanker"
-Cohesion: 0.20
-Nodes (3): main(), parse_path(), RawClusterRanker
+### Community 93 - "test-v2.mjs"
+Cohesion: 0.24
+Nodes (10): abc, order, pages, starts, binomial(), limit, pack(), unpack() (+2 more)
+
+### Community 94 - "measure-order.mjs"
+Cohesion: 0.22
+Nodes (8): abc, alphabet, corpus, draw(), pages, rows, shuffled(), stats
 
 ### Community 95 - "evaluate_babel_1_shell.py"
-Cohesion: 0.27
-Nodes (4): template(), tok_type(), blind_plan(), distinct_ranks()
+Cohesion: 0.17
+Nodes (10): template(), tok_type(), blind_plan(), distinct_ranks(), load_prose(), main(), metrics(), raw_api_page() (+2 more)
+
+### Community 96 - "ref_node_fs"
+Cohesion: 0.25
+Nodes (4): ./assets/neural.mjs, ./assets/wllama-2.4.js, s, work
+
+### Community 97 - "ContextPermutationMarkov5"
+Cohesion: 0.14
+Nodes (8): ContextPermutationMarkov5, ContextPermutationWordV1, beam(), greedy(), load_model(), main(), state_of(), Markov5Rows
 
 ### Community 98 - "llm_arena_judge_v3.py"
-Cohesion: 0.21
+Cohesion: 0.24
 Nodes (5): call_ollama(), judge_pair(), chat(), gibberish_score(), judge_pair()
 
 ### Community 99 - "ReferenceEdition"
 Cohesion: 0.33
 Nodes (3): fill_half(), ReferenceEdition, generate()
 
-### Community 100 - "parse_number"
-Cohesion: 0.36
-Nodes (7): write_output(), main(), parse_number(), serve(), do_GET(), do_POST(), reply()
+### Community 100 - "qwen_reference.py"
+Cohesion: 0.27
+Nodes (6): main(), parse_number(), serve(), do_GET(), do_POST(), reply()
 
 ### Community 101 - "Научная программа Babel-1: библиотека, у которой начало похоже на язык"
-Cohesion: 0.29
-Nodes (6): Зависимости и параллельность, Конструкция-кандидат, Научная программа Babel-1: библиотека, у которой начало похоже на язык, Решаемая задача, Теорема, которую надо формализовать, Что это не доказывает
-
-### Community 103 - "ContextPermutationV1"
-Cohesion: 0.40
-Nodes (3): ContextPermutationV1, Практический вывод для текущего кода, E1. Латентный exact core
+Cohesion: 0.25
+Nodes (7): Зависимости и параллельность, Конструкция-кандидат, Научная программа Babel-1: библиотека, у которой начало похоже на язык, Практический вывод для текущего кода, Решаемая задача, Теорема, которую надо формализовать, Что это не доказывает
 
 ### Community 104 - "atlas.js"
 Cohesion: 0.19
@@ -485,13 +496,13 @@ Nodes (9): 6.1. Операциональное определение челов
 Cohesion: 0.22
 Nodes (9): STAGE 1. Теорема о контекстной перестановочной биекции, Критерий завершения, Логика доказательства, Научный вопрос, Обязательный научный результат Stage 1, Определение, Теорема 1. Контекстная биективность, Условия теоремы, которые нельзя ослаблять (+1 more)
 
-### Community 115 - "ROADMAP.md"
-Cohesion: 0.12
-Nodes (16): 11. Логическая зависимость стадий, 13. Условия, при которых научная работа считается законченной, 14. Математическая конструкция Babel-1, STAGE 8. Условное расширение выразительности, Критерий завершения, Критерий перехода на Stage 8, Математическая готовность, Модельная готовность (+8 more)
+### Community 115 - "STAGE 8. Условное расширение выразительности"
+Cohesion: 0.22
+Nodes (9): STAGE 8. Условное расширение выразительности, Критерий завершения, Критерий перехода на Stage 8, Принципиальное отличие от старого пути, Проблема фиксированного спектра, Расширение 8A. Позиционно-зависимые спектры, Расширение 8B. Периодические или блочные спектры, Расширение 8C. Малое латентное состояние (+1 more)
 
-### Community 116 - "ollama_continuation_v3.py"
+### Community 116 - "compile.py"
 Cohesion: 0.33
-Nodes (4): compose(), escaped(), finish_word(), read_fields()
+Nodes (6): build(), compile_literature(), encode(), literature(), samples(), unpack()
 
 ### Community 117 - "2. Центральная математическая гипотеза"
 Cohesion: 0.25
@@ -500,6 +511,10 @@ Nodes (8): 1. Назначение документа, 2.1. Латентная �
 ### Community 118 - "STAGE 0. Формализация объекта библиотеки"
 Cohesion: 0.33
 Nodes (6): STAGE 0. Формализация объекта библиотеки, Критерий завершения, Научный вопрос, Обязательный научный результат Stage 0, Отдельная проблема коротких текстов, Рекомендуемое определение
+
+### Community 119 - "QwenPageCacheTest"
+Cohesion: 0.15
+Nodes (4): address_bytes(), PageCache, QwenPageCacheTest, QwenReadingTest
 
 ### Community 120 - "Генераторы в браузере"
 Cohesion: 0.40
@@ -513,21 +528,21 @@ Nodes (3): Из чего выбирали, Как перепроверить, К
 Cohesion: 0.67
 Nodes (3): Как воспроизвести адрес, Как отбирали страницы, Что открывается на восьми малых и восьми далёких адресах Qwen3
 
-### Community 124 - "eval_harness_v1.py"
-Cohesion: 0.16
-Nodes (8): build_clusterer(), build_model(), sentence_energy(), tokenize(), compare(), read_lines(), summarize(), validate_reading()
+### Community 124 - "evaluate_continuations.py"
+Cohesion: 0.18
+Nodes (7): compare(), read_lines(), summarize(), validate_reading(), call_ollama(), gibberish_score(), judge_pair()
 
 ### Community 126 - "proof-film.mjs"
-Cohesion: 0.16
-Nodes (15): Как проверить свой файл, Почему работают оба направления, Проверенные факты и открытые вопросы, Сколько токенов помещается при любом входе, Текст, короткий ответ и отказ службы, Точный адрес страницы в издании Qwen, digits, draw() (+7 more)
+Cohesion: 0.15
+Nodes (16): Как проверить свой файл, Почему работают оба направления, Проверенные факты и открытые вопросы, Сколько токенов помещается при любом входе, Текст, короткий ответ и отказ службы, Точный адрес страницы в издании Qwen, digits, draw() (+8 more)
 
 ### Community 127 - "Слепое чтение одного контейнерного издания Qwen"
 Cohesion: 0.33
 Nodes (6): Генерация и слепая выдача, Границы вывода, Контроли, Один понятный абзац, Развитие между половинами, Слепое чтение одного контейнерного издания Qwen
 
-### Community 128 - "llm_arena_judge_v2.py"
-Cohesion: 0.60
-Nodes (3): call_ollama(), gibberish_score(), judge_pair()
+### Community 128 - "engine"
+Cohesion: 0.39
+Nodes (9): get(), engine(), encode(), find(), layer(), open(), rank(), read() (+1 more)
 
 ### Community 129 - "Издание Babel Qwen v1"
 Cohesion: 0.67
@@ -537,41 +552,53 @@ Nodes (3): Запуск готового образа, Издание Babel Qwen
 Cohesion: 0.67
 Nodes (3): Qwen3 с обратимой нумерацией, Следующий исследовательский вопрос, Текущий план
 
-### Community 132 - "Вавилон I"
-Cohesion: 0.50
-Nodes (3): Вавилон I, Ограничения, Проверки
+### Community 132 - "Вавилон II"
+Cohesion: 0.29
+Nodes (6): Архив · Вавилон I, Вавилон II, Ограничения, Проверки, Проверки и воспроизведение, Устройство
 
-### Community 133 - "STAGE 9. Масштабирование, точная арифметика и воспроизводимость"
-Cohesion: 0.25
-Nodes (8): 9.1. Целочисленный порядок кандидатов, 9.2. Точные размеры оболочек, 9.3. Версионирование, 9.4. Набор канонических тест-векторов, 9.5. Независимые реализации, STAGE 9. Масштабирование, точная арифметика и воспроизводимость, Критерий завершения, Научный вопрос
+### Community 133 - "ROADMAP.md"
+Cohesion: 0.12
+Nodes (15): 11. Логическая зависимость стадий, 13. Условия, при которых научная работа считается законченной, 14. Математическая конструкция Babel-1, 9.1. Целочисленный порядок кандидатов, 9.2. Точные размеры оболочек, 9.3. Версионирование, 9.4. Набор канонических тест-векторов, 9.5. Независимые реализации (+7 more)
 
 ### Community 138 - "reader.js"
 Cohesion: 0.50
 Nodes (6): characterX(), firstCharacter(), fitHeight(), layout(), scheduleLayout(), show()
 
+### Community 139 - "run"
+Cohesion: 0.33
+Nodes (7): randomRank(), run(), changeLayer(), compare(), display(), linked(), parse()
+
 ### Community 140 - "publish-edition.sh"
 Cohesion: 0.83
 Nodes (3): put(), rollback(), publish-edition.sh script
 
+### Community 143 - "eval_harness_v1.py"
+Cohesion: 0.39
+Nodes (4): build_clusterer(), build_model(), sentence_energy(), tokenize()
+
+### Community 145 - "rank.mjs"
+Cohesion: 0.33
+Nodes (5): abc, order, pages, parts, scores
+
 ## Knowledge Gaps
-- **361 isolated node(s):** `serve.sh script`, `serve.sh script`, `clone_tg_economic.sh script`, `install_dataset_deps.sh script`, `build-predict.sh script` (+356 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 617 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **391 isolated node(s):** `serve.sh script`, `serve.sh script`, `clone_tg_economic.sh script`, `install_dataset_deps.sh script`, `s` (+386 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 661 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **51 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Текущая архитектура` connect `ContextPermutationWordV1` to `README.md`?**
-  _High betweenness centrality (0.104) - this node is a cross-community bridge._
-- **Why does `Кластерные блоки` connect `ContextPermutationWordV1` to `HierarchicalRawRanker`, `RawClusterRanker`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
-- **Why does `RawClusterRanker` connect `RawClusterRanker` to `HierarchicalRawRanker`, `backend_app.py`, `ClusterRanker`, `ContextPermutationV1`, `ChunkedRawCounter`, `argparse`, `ContextPermutationWordV1`?**
-  _High betweenness centrality (0.065) - this node is a cross-community bridge._
-- **Are the 5 inferred relationships involving `RawClusterRanker` (e.g. with `exact_cluster_ranker()` and `ChunkedRawCounter`) actually correct?**
-  _`RawClusterRanker` has 5 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Текущая архитектура` connect `RawClusterRanker` to `README.md`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+- **Why does `RawClusterRanker` connect `RawClusterRanker` to `backend_app.py`, `Научная программа Babel-1: библиотека, у которой начало похоже на язык`, `ContextPermutationV1`, `ChunkedRawCounter`, `json`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **What connects `serve.sh script`, `serve.sh script`, `clone_tg_economic.sh script` to the rest of the system?**
-  _361 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _391 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `RawClusterRanker` be split into smaller, more focused modules?**
+  _Cohesion score 0.07346938775510205 - nodes in this community are weakly interconnected._
 - **Should `backend_app.py` be split into smaller, more focused modules?**
   _Cohesion score 0.0803633822501747 - nodes in this community are weakly interconnected._
 - **Should `shared.js` be split into smaller, more focused modules?**
   _Cohesion score 0.13157894736842105 - nodes in this community are weakly interconnected._
+- **Should `eval_harness_v2.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.14814814814814814 - nodes in this community are weakly interconnected._

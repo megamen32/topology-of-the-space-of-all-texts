@@ -33,9 +33,10 @@ slider.oninput=()=>{stop();draw(+slider.value)}
 for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{stop();draw(+b.dataset.n)}
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){stop();draw(4096)}
 else play()
-new IntersectionObserver(entries=>{
-  if(entries[0].isIntersecting)entries[0].target.classList.add('show')
-}).observe(document.querySelector('.timeline'))
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting)entry.target.classList.add('show')
+})
+document.querySelectorAll('.timeline').forEach(t=>observer.observe(t))
 const options=['КР','ОИ','ТМ']
 const word=m=>options.map((pair,i)=>pair[(m>>i)&1]).join('')
 const weight=m=>m.toString(2).replaceAll('0','').length
