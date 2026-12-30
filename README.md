@@ -1,5 +1,13 @@
 # Библиотека Вавилона
 
+[Читать и искать](https://all.bezrabotnyi.com/#library) · [Математика в движении](https://all.bezrabotnyi.com/algorithm.html) · [Проверить модель](https://all.bezrabotnyi.com/#challenge)
+
+**Вавилон I** упорядочивает 256⁴⁰⁹⁶ страниц по числу промахов предсказателя. WebAssembly исполняет модель троек с опорой на 101 учебную страницу. Веса Qwen и GPU для чтения не нужны. Номер из этого издания относится только к нему. Чем меньше промахов, тем раньше страница. Это не гарантирует осмысленности.
+
+Запуск из корня репозитория — `python3 -m http.server 8000 --directory site`. Откройте [локальную библиотеку](http://localhost:8000/). [Устройство издания и проверки](docs/wasm.md)
+
+## Прежние издания Qwen
+
 В издании `babel-qwen3-ref-v1` можно открыть страницу из 4096 знаков по номеру или найти номер по полному тексту. В контейнере закреплены веса Qwen3 1.7B Q4_K_M, версия llama.cpp b9888 и вычислительный модуль для CPU Haswell. [Скачать образ и контрольную сумму](https://github.com/megamen32/topology-of-the-space-of-all-texts/releases/tag/babel-qwen3-ref-v1) · [Состав издания и запуск](deploy/qwen-reference/README.md)
 
 Читалка открывается на русской странице № 32 издания Qwen3.5 4B. Кнопки возле номера открывают соседние адреса, а «Дальше по тексту» перелистывает текущий текст. Чтобы узнать адрес своей фразы или файла UTF-8, раскройте «Найти номер по тексту». Поиск покажет знаки вне алфавита, заменит их пробелами и дополнит страницу справа до 4096 знаков. Сайт сохраняет вычисленные страницы на диске. [Читать Qwen3.5](https://babel.bezrabotnyi.com/search.html?mode=qwen35_reference_v1#rank=32) · [Читать Qwen3](https://babel.bezrabotnyi.com/search.html?mode=qwen_reference_v1#rank=41)
@@ -19,9 +27,9 @@
 
 ## Карта сайта
 
-На главной «У каждого текста есть место» можно найти адрес своего текста. Домен `babel.bezrabotnyi.com` перенаправляет на `all.bezrabotnyi.com` с сохранением пути (HTTP 308). [Вход через babel](https://babel.bezrabotnyi.com/) · [Главная на all](https://all.bezrabotnyi.com/)
+В [архиве](https://all.bezrabotnyi.com/archive.html) можно найти адрес своего текста. Домен `babel.bezrabotnyi.com` перенаправляет на `all.bezrabotnyi.com` с сохранением пути (HTTP 308). [Вход через babel](https://babel.bezrabotnyi.com/) · [Главная на all](https://all.bezrabotnyi.com/)
 
-- **Сгенерировать текст.** С главной откройте «Полный explorer» → «Генераторы». Это экран с полями Seed, Length и выпадающим списком Mode. [Генераторы](https://all.bezrabotnyi.com/generate.html) · [Шесть режимов и что считает Score](site/README.md#шесть-режимов-генератора)
+- **Сгенерировать текст.** Из архива откройте «Полный explorer» → «Генераторы». Это экран с полями Seed, Length и выпадающим списком Mode. [Генераторы](https://all.bezrabotnyi.com/generate.html) · [Шесть режимов и что считает Score](site/README.md#шесть-режимов-генератора)
 - **Найти номер в других режимах.** В Search выберите Base-256, Cluster energy exact или Hierarchical exact. Кнопка Rank находит номер, Unrank открывает страницу. [Search / Rank / Score](https://all.bezrabotnyi.com/search.html)
 - **Почитать.** С экрана генераторов перейдите в «Библиотеку». Читалка открывает каталог с № 0. Попробуйте № 1 и № 961, первую страницу за пределами подборки. Здесь же открываются обычные адреса и номера Babel-1. [Читалка](https://all.bezrabotnyi.com/library.html)
 - Устройство адресов, состав алфавита и частоты в корпусе описаны на страницах [«Доказательство»](https://all.bezrabotnyi.com/proof.html), [«Алфавит»](https://all.bezrabotnyi.com/alphabet.html) и [«Аналитика»](https://all.bezrabotnyi.com/analytics.html).
