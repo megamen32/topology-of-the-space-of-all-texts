@@ -435,9 +435,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1798619450.5279174,
-    "seen": 1798619598.1521878,
-    "ast_hash": "694450c68677e6a084a69325f070f8c5",
+    "mtime": 1798665068.0007284,
+    "seen": 1798665072.5857587,
+    "ast_hash": "80cc73eb285d332ee60dbc9989d7fb65",
     "semantic_hash": ""
   },
   "datasets/manifests/sources.md": {
@@ -741,9 +741,9 @@
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1798662565.603705,
-    "seen": 1798662717.707738,
-    "ast_hash": "4494ce503647ccc5c19875f17902c55a",
+    "mtime": 1798664944.933097,
+    "seen": 1798665072.5897992,
+    "ast_hash": "4d7bd5cd45131c0972eedbddab3464db",
     "semantic_hash": ""
   },
   "site/leaderboard.html": {
@@ -1395,15 +1395,15 @@
     "semantic_hash": ""
   },
   "scripts/check-edition.py": {
-    "mtime": 1798620703.021278,
-    "seen": 1798620849.9670584,
-    "ast_hash": "c94f9f28447d5a36b4d8138d62c6156f",
+    "mtime": 1798664481.2763078,
+    "seen": 1798665072.5838048,
+    "ast_hash": "99c9a41525a30d8d286ff145a56076da",
     "semantic_hash": ""
   },
   "scripts/publish-edition.sh": {
-    "mtime": 1798662706.9257915,
-    "seen": 1798662717.7029986,
-    "ast_hash": "03c1167c0ca7866319d3215dace86f37",
+    "mtime": 1798664702.0269375,
+    "seen": 1798665072.584159,
+    "ast_hash": "6727ce8aae7ab999a7b9886e73ac7284",
     "semantic_hash": ""
   },
   "scripts/test-wasm.mjs": {
@@ -1437,15 +1437,15 @@
     "semantic_hash": ""
   },
   "docs/wasm.md": {
-    "mtime": 1798662681.6132379,
-    "seen": 1798662717.7046638,
-    "ast_hash": "30d1e5cfddb5f9b28a1122c5dd7f6493",
+    "mtime": 1798665068.0017283,
+    "seen": 1798665072.585906,
+    "ast_hash": "6691c7c96771472406142762a479bfa9",
     "semantic_hash": ""
   },
   "site/algorithm.html": {
-    "mtime": 1798662426.850688,
-    "seen": 1798662717.707359,
-    "ast_hash": "caa2d5e6cbf91bf9e908c9388aae8661",
+    "mtime": 1798664276.586092,
+    "seen": 1798665072.5893698,
+    "ast_hash": "21a48e5c71b9ac026ae5e735f67ffdea",
     "semantic_hash": ""
   },
   "site/archive.html": {
@@ -1503,9 +1503,9 @@
     "semantic_hash": ""
   },
   "scripts/check-neural.py": {
-    "mtime": 1798620770.7047274,
-    "seen": 1798620849.9670603,
-    "ast_hash": "91d2e4785732aa18b23e05109d807fa8",
+    "mtime": 1798664481.2773077,
+    "seen": 1798665072.583808,
+    "ast_hash": "b16c9d3a55e86d0fd1c0e2e45cbb05a2",
     "semantic_hash": ""
   },
   "scripts/fetch-dpp.sh": {
@@ -1527,9 +1527,9 @@
     "semantic_hash": ""
   },
   "site/assets/hall2.mjs": {
-    "mtime": 1798662681.6122377,
-    "seen": 1798662717.7035165,
-    "ast_hash": "77a3bf6b3c62a2f897efd43c67dc7285",
+    "mtime": 1798664944.9340968,
+    "seen": 1798665072.5846732,
+    "ast_hash": "fc19c63984e8a0aaa0d6c44dffbd0d17",
     "semantic_hash": ""
   },
   "site/assets/neural-order.json": {
@@ -1587,9 +1587,9 @@
     "semantic_hash": ""
   },
   "scripts/check-background.py": {
-    "mtime": 1798620426.9674234,
-    "seen": 1798620849.9670558,
-    "ast_hash": "bdb33d15c08c4affbf297c50e9b2dfcc",
+    "mtime": 1798664481.2763078,
+    "seen": 1798665072.5837972,
+    "ast_hash": "10e5942661637f889807b4f01e19753a",
     "semantic_hash": ""
   },
   "scripts/check-pool.py": {
@@ -1617,9 +1617,9 @@
     "semantic_hash": ""
   },
   "site/assets/preload.mjs": {
-    "mtime": 1798620384.3495207,
-    "seen": 1798620849.9678626,
-    "ast_hash": "f800a39765a3e0c4232d80e7dab74cc7",
+    "mtime": 1798664854.1131616,
+    "seen": 1798665072.5850127,
+    "ast_hash": "7a65c3d0e2dc1a7ff922e106bac2ecf4",
     "semantic_hash": ""
   },
   "scripts/check-stories.mjs": {
@@ -1629,9 +1629,9 @@
     "semantic_hash": ""
   },
   "scripts/check-stories.py": {
-    "mtime": 1798662706.9577923,
-    "seen": 1798662717.7028315,
-    "ast_hash": "5e2a9ce44dbc8d905ee421ae8e29cc7f",
+    "mtime": 1798664884.2758036,
+    "seen": 1798665072.5839162,
+    "ast_hash": "89a5874ac19a7c59de81117760af55f1",
     "semantic_hash": ""
   },
   "site/assets/stories.mjs": {
@@ -1641,9 +1641,27 @@
     "semantic_hash": ""
   },
   "site/assets/suggestions.mjs": {
-    "mtime": 1798662681.6122377,
-    "seen": 1798662717.7040422,
-    "ast_hash": "91ef19d90a57c18d4598053ad68a9946",
+    "mtime": 1798664791.9588413,
+    "seen": 1798665072.5853224,
+    "ast_hash": "45c3f279d5076097017be67f9f9185f2",
+    "semantic_hash": ""
+  },
+  "scripts/check-book.py": {
+    "mtime": 1798664884.2758036,
+    "seen": 1798665072.583801,
+    "ast_hash": "40277718bd009b849f633358c989feae",
+    "semantic_hash": ""
+  },
+  "site/assets/book.mjs": {
+    "mtime": 1798664623.3292792,
+    "seen": 1798665072.5845237,
+    "ast_hash": "24a20e3614cc1cd053fee8819821e49b",
+    "semantic_hash": ""
+  },
+  "docs/screenshots/reading-room.jpg": {
+    "mtime": 1798665067.9587274,
+    "seen": 1798665072.5901499,
+    "ast_hash": "7375dd1f20205f426f200335ca5743b6",
     "semantic_hash": ""
   }
 }

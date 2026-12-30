@@ -123,7 +123,6 @@ h3{font:30px Babel;margin:36px 0 12px}
 #stories button:hover{color:var(--ink)}
 #stories input{accent-color:var(--gold)}
 #stories label{cursor:pointer}
-#library select{font:inherit;color:var(--ink);background:#11191c;border:1px solid var(--hair);padding:9px;border-radius:4px}
 #storyStatus{margin-top:8px;overflow-wrap:anywhere}
 #choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #choices>div{background:linear-gradient(125deg,#222524,#11191c);padding:16px;margin-top:12px;display:flex;flex-direction:column}
@@ -136,3 +135,11 @@ h3{font:30px Babel;margin:36px 0 12px}
 #choices p span:first-child{color:#c9b797}
 #draft:not(:empty){font:20px/1.45 Babel;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #choices .writing button:last-child{display:none}
+
+@media(prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:depart .23s ease-in both}
+  ::view-transition-new(root){animation:enter .35s ease-out both}
+  @keyframes depart{to{opacity:0;transform:translateY(-8px)}}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}}
+}

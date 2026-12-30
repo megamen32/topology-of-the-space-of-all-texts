@@ -1,8 +1,10 @@
 # Библиотека Вавилона
 
-[Читать и искать](https://all.bezrabotnyi.com/#library) · [Математика в движении](https://all.bezrabotnyi.com/algorithm.html) · [Проверить модель](https://all.bezrabotnyi.com/#challenge)
+[Читать](https://all.bezrabotnyi.com/#library) · [Искать и продолжать текст](https://all.bezrabotnyi.com/#search) · [Настройки](https://all.bezrabotnyi.com/#preferences) · [Математика в движении](https://all.bezrabotnyi.com/algorithm.html) · [Проверить модель](https://all.bezrabotnyi.com/#challenge)
 
 **Вавилон II** упорядочивает 256⁴⁰⁹⁶ страниц по предсказуемости знаков. Для первых 128 страниц порядок уточняет dpp-gpt V2.25 Base, оценивая каждый абзац. [Первая сотня](https://all.bezrabotnyi.com/#hundred) · [Проверка своей фразы нейросетью](https://all.bezrabotnyi.com/#neural) · [Первое издание](https://all.bezrabotnyi.com/v1.html#library)
+
+![Книжный разворот с первым текстом Вавилона II](docs/screenshots/reading-room.jpg)
 
 Запуск из корня репозитория — `bash scripts/fetch-dpp.sh && python3 -m http.server 8000 --directory site`. Откройте [локальную библиотеку](http://localhost:8000/). [Устройство издания и проверки](docs/wasm.md)
 

@@ -46,20 +46,30 @@ window.addEventListener('load', () => {
 </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Вавилон · Библиотека всех текстов</title><link rel="stylesheet" href="assets/eternity.css"></head><body>
-<header><a class="brand" href="./"><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 32V20Q2 7 20 2Q38 7 38 20V32L20 42Z M7 32V20Q7 11 20 6Q33 11 33 20V32L20 38Z M12 30V20Q12 14 20 11Q28 14 28 20V30L20 34Z M20 34V18M16 23L20 18L24 23"/></svg>Вавилон</a><nav><a href="./#library">Библиотека</a><a href="algorithm.html">Как это работает</a><a class="wide" href="archive.html">Архив</a></nav></header>
+<title>Вавилон · Библиотека всех текстов</title><link rel="stylesheet" href="assets/eternity.css"><link rel="stylesheet" href="assets/reading.css"></head><body data-view="menu">
+<script>if(location.hash && location.hash!=='#menu')document.body.classList.add('opening')</script>
+<header><a class="brand" href="#menu"><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 32V20Q2 7 20 2Q38 7 38 20V32L20 42Z M7 32V20Q7 11 20 6Q33 11 33 20V32L20 38Z M12 30V20Q12 14 20 11Q28 14 28 20V30L20 34Z M20 34V18M16 23L20 18L24 23"/></svg>Вавилон</a><nav aria-label="Разделы">
+<a class="homeLink" href="https://libraryofbabel.info/">Library of Babel ↗</a><a class="homeLink" href="archive.html">Архив</a>
+<a class="innerLink" href="#library">Читать</a><a class="innerLink" href="#search">Поиск</a>
+<a class="innerLink" href="#menu"><span aria-hidden="true">☰</span> Меню</a>
+</nav></header>
 <main>
-<section class="hero">
+<section data-screen id="menu" class="hero">
 <canvas aria-hidden="true"></canvas>
 <div class="intro">
 <small>Библиотека всех текстов</small>
-<h1>Всё, что вы<br>когда-либо напишете,<br><em>уже существует.</em></h1>
-<p>Ваше завтрашнее сообщение. Последняя фраза последней книги на Земле. Даже эта строка. У каждой уже есть свой номер.</p>
-<div class="row"><a class="primary" href="#library">Найти свой текст <span>↓</span></a><a class="link" href="https://libraryofbabel.info/">Оригинал Library of Babel ↗</a></div>
-</div>
+<h1>Всё, что вы напишете,<br><em>уже существует.</em></h1>
+<nav class="contents" aria-label="Главное меню">
+<a href="#library"><i>I</i>Читальный зал</a>
+<a href="#search"><i>II</i>Поиск по тексту и номеру</a>
+<a href="#idea"><i>III</i>Замысел библиотеки</a>
+<a href="algorithm.html"><i>IV</i>Математика и алгоритм</a>
+<a href="#neural"><i>V</i>Опыты с нейросетью</a>
+<a href="#preferences"><i>VI</i>Настройки</a>
+</nav></div>
 <div class="legend"><span>256 знаков</span><i></i><span>4096 позиций</span><i></i><span>2<sup>32768</sup> страниц</span></div>
 </section>
-<section class="split">
+<div data-screen id="idea" hidden><section class="split">
 <div><small>01 &nbsp; / &nbsp; Замысел</small>
 <h2>Как найти смысл<br><em>среди шума?</em></h2>
 <p>Соберите все строки длиной 4096 знаков из одного алфавита. Любой длинный текст можно разложить на такие страницы. Но откройте случайную, и вы почти наверняка увидите абракадабру.</p>
@@ -72,50 +82,99 @@ window.addEventListener('load', () => {
 <div class="bar short"></div><p>≈ 10<sup>80</sup> атомов в наблюдаемой Вселенной</p>
 <div class="bar"></div><p>≈ 1,42 × 10<sup>9864</sup> страниц в библиотеке</p>
 <span class="link">Сравнить время перебора с возрастом Вселенной →</span></a>
-<section id="library">
-<small>03 &nbsp; / &nbsp; Читальный зал</small>
-<h2>Откройте <em>свою страницу</em></h2>
-<div id="weights">dpp-gpt · подготовка</div>
+
+<div class="room"><p>Вавилон II · WASM. В начале лежат сборники миниатюр. Начала и порядок фрагментов меняются, отдельные абзацы могут повторяться. Читалка использует компактную модель продолжений по русской прозе и прогнозам dpp-gpt. В первом ряду порядок уточняет сама нейросеть. Первые страницы приходят из общего кеша. При переходе по небольшому номеру браузер может пополнить его. Введённый в поиск текст остаётся на устройстве.</p>
+<a href="#library" class="link">В читальный зал →</a></div></div>
+<div data-screen id="search" class="room" hidden>
+<small>Поиск в библиотеке</small><h2>Найдите <em>свой текст</em></h2>
+<div class="row models"><span><span id="customModel"></span><span id="weights" data-weights>dpp-gpt · подготовка</span></span><a class="link" href="#preferences">Настройки модели ↗</a></div>
 <div class="tabs"><button id="byText" aria-pressed="true">По тексту</button><button id="byRank" aria-pressed="false">По номеру</button></div>
 <form><textarea aria-label="Текст или номер" rows="3" placeholder="Напишите фразу, которую ещё никто не произносил…"></textarea>
 <div class="row"><span id="hint"></span><button class="primary" id="go">Найти как есть →</button></div></form>
-<p role="status">Загружаем локальную модель…</p>
+<p id="searchError" role="status"></p>
 <div id="stories">
 <div class="row"><label><input id="automatic" type="checkbox" checked> Предлагать продолжения</label>
 <label>Контекст <select id="storyScope"><option value="page">Весь текст</option><option value="paragraph">Последний абзац</option></select></label>
 <button id="suggest" disabled>Предложить варианты ↗</button><button id="cancelStory" hidden>Остановить</button></div>
-<div id="storyStatus" role="status">Начните писать. После паузы модель предложит до трёх продолжений на вашем устройстве.</div>
+<div id="fork" hidden>
+<nav id="trail" aria-label="Вернуться к развилке"></nav>
+<div id="selectedPath" tabindex="0"></div>
+<div class="row"><span id="selectedCount"></span><button id="openPath">Открыть выбранный текст →</button></div>
+</div>
+<div id="storyStatus" role="status">Напишите начало. Выберите один из трёх вариантов и продолжайте его шаг за шагом. Изменение исходного текста сбросит ветки.</div>
 <div id="choices"></div><div id="draft"></div>
 </div>
+
+<a class="link" href="#neural">Проверить текст нейросетью →</a>
+</div>
+<div data-screen id="library" hidden>
+<div class="bookbar">
+<button id="prev" aria-label="Предыдущий номер">← <span>Предыдущий номер</span><b>Пред. №</b></button>
+<strong id="number"></strong>
+<button id="next" aria-label="Следующий номер"><span>Следующий номер</span><b>След. №</b> →</button>
+</div>
+<article id="spread" aria-label="Открытая книга" tabindex="0">
+<div class="binding" aria-hidden="true"></div>
+<div class="running" aria-hidden="true"><span>Вавилон</span><i>✧</i><span>Библиотека всех текстов</span></div>
+<div class="aperture"><div id="paper"></div></div>
+<div class="folios" aria-hidden="true"><span id="leftFolio"></span><span id="rightFolio"></span></div>
+<div class="ribbon" aria-hidden="true"></div>
+</article>
+<div class="booknav">
+<a href="#hundred">Оглавление</a>
+<div class="turns"><button id="leafBack" aria-label="Листать назад">←</button><output id="position" aria-live="polite"></output><button id="leafNext" aria-label="Листать вперёд">→</button></div>
+<button id="options" aria-haspopup="dialog">О книге <span aria-hidden="true">⋯</span></button>
+</div>
+<div id="notice" role="status"></div>
+<dialog id="settings" aria-labelledby="bookTitle">
+<button id="closeOptions" aria-label="Закрыть">×</button>
+<small>Вавилон II</small><h3 id="bookTitle">О книге</h3>
+<div id="score"></div>
 <div class="depth"><label for="depth">Неожиданность страницы</label><output id="amount"></output>
 <input id="depth" type="range" min="0" max="32761" value="0">
 <div class="row"><button data-k="0">Начало</button><button data-k="64">64</button><button data-k="2350">2350</button><button data-k="16380">16 380</button><button data-k="32761">Максимум</button></div>
 </div>
-<article>
-<div class="row"><button id="prev" aria-label="Предыдущий номер">←</button><strong id="number"></strong><button id="next" aria-label="Следующий номер">→</button></div>
-<div id="paper" tabindex="0"></div>
-<div id="score"></div>
-</article>
 <div class="row tools"><button id="early">Из первой сотни</button><button id="random">Случайная</button><button id="copy">Скопировать номер</button><button id="share">Ссылка</button><button id="save">Скачать текст</button></div>
 <details><summary>Полный номер и алфавит издания</summary><code id="full"></code><code id="letters"></code></details>
-<details id="challenge"><summary>Опыт · модель отличит фразу от её перевёртыша?</summary>
+
+<div class="row"><a class="link" href="#neural">Оценить страницу</a><a class="link" href="#preferences">Настройки чтения</a></div>
+<div id="receipt" role="status"></div></dialog>
+</div>
+<div data-screen id="hundred" class="room" hidden>
+<small>Оглавление</small><h2>Первые <em>сто страниц</em></h2>
+<div id="openings"></div></div>
+<div data-screen id="challenge" class="room" hidden>
+<small>Опыт с порядком знаков</small><h2>А если <em>наоборот?</em></h2>
 <p>Перевернём порядок знаков и найдём оба адреса. У текста с меньшей суммой штрафов гарантированно меньше номер. Пробелы справа добавляются после переворота.</p>
 <textarea id="phrase" rows="2" aria-label="Фраза для опыта">Сегодня за окном тихо падал снег. В доме напротив погас свет.</textarea>
 <div class="row"><button id="compare" class="primary">Сравнить</button><button id="counter">Показать контрпример</button></div>
-<div id="outcome" aria-live="polite"></div></details>
-<details id="hundred"><summary>Все первые 100 страниц · открыть по первой строке</summary><div id="openings"></div></details>
-<details id="neural"><summary>Опыт · как нейросеть читает вашу фразу</summary>
-<p>Полная <a class="link" href="https://huggingface.co/dikiyplayerpig/dpp-gpt-V2.25-base-260m">dpp-gpt V2.25 Base ↗</a> загружается в фоне. Около 186 МБ вместе с движком. Текст остаётся в браузере.</p>
-<details id="extra"><summary>Дополнительно · своя модель до 1 ГБ</summary>
-<p>Для сравнения можно <a class="link" href="https://huggingface.co/mradermacher/Llama-3.2-1B-CPT-Russian-GGUF/resolve/1d4ce406d8a148237469519f8f9d2823d49ace35/Llama-3.2-1B-CPT-Russian.Q4_K_M.gguf">скачать Llama 3.2 1B CPT Russian · 808 МБ ↗</a> и выбрать файл здесь. Поддерживаются совместимые GGUF. Расчёт идёт локально, номера страниц сохраняются. Сравнивайте порядок фраз внутри одной модели.</p>
-<input id="gguf" type="file" accept=".gguf" aria-label="Файл модели GGUF"><button id="resetModel">Вернуть dpp-gpt</button></details>
+<div id="outcome" aria-live="polite"></div><a class="link" href="#neural">Сравнить порядок слов →</a></div>
+<div data-screen id="neural" class="room" hidden>
+<small>Опыт с порядком слов</small><h2>Как читает <em>нейросеть?</em></h2>
+<a href="#preferences" class="link">Модель · <span data-model></span> ↗</a>
 <label class="row">Контекст оценки <select id="analysisScope"><option value="page">Вся страница</option><option value="paragraph">По абзацам</option></select></label>
 <textarea id="neuralText" rows="2" aria-label="Текст для нейросети">Над городом уже светало, когда я подошёл к окну.</textarea>
 <div class="row"><button id="evaluate" class="primary">Сравнить порядок слов</button><button id="analyzePage">Оценить открытую страницу</button><button hidden id="stop">Остановить</button></div>
 <div id="progress" role="status"></div>
-<p>На каждом шаге модель оценивает вероятность фактического токена. Чем меньше бит на одинаковый объём текста, тем легче его предсказать. По умолчанию модель помнит предыдущие абзацы. Если текст длиннее окна в 4096 токенов, оно сдвигается. Режим «По абзацам» повторяет расчёт для первых 128 номеров. Выбор режима не меняет адреса страниц. Полная страница может занять несколько минут.</p></details>
-<p>Вавилон II · WASM. В начале лежат сборники миниатюр. Начала и порядок фрагментов меняются, отдельные абзацы могут повторяться. Читалка использует компактную модель продолжений по русской прозе и прогнозам dpp-gpt. В первом ряду порядок уточняет сама нейросеть. Первые страницы приходят из общего кеша. При переходе по небольшому номеру браузер может пополнить его. Введённый в поиск текст остаётся на устройстве.</p>
-</section>
+<p>На каждом шаге модель оценивает вероятность фактического токена. Чем меньше бит на одинаковый объём текста, тем легче его предсказать. По умолчанию модель помнит предыдущие абзацы. Если текст длиннее окна в 4096 токенов, оно сдвигается. Режим «По абзацам» повторяет расчёт для первых 128 номеров. Выбор режима не меняет адреса страниц. Полная страница может занять несколько минут.</p><a class="link" href="#challenge">Опыт с перевёрнутой фразой →</a></div>
+<div data-screen id="preferences" class="room" hidden>
+<small>Модель и чтение</small><h2>Настройки</h2>
+<div class="row modelTitle"><span data-model></span><a href="#search" class="link">К поиску →</a></div>
+<div id="modelMessage" role="status" data-weights>dpp-gpt · подготовка</div>
+<div id="extra"><h3>Своя модель до 1 ГБ</h3>
+<p>Для сравнения можно <a class="link" href="https://huggingface.co/mradermacher/Llama-3.2-1B-CPT-Russian-GGUF/resolve/1d4ce406d8a148237469519f8f9d2823d49ace35/Llama-3.2-1B-CPT-Russian.Q4_K_M.gguf">скачать Llama 3.2 1B CPT Russian · 808 МБ ↗</a> и выбрать файл здесь. Поддерживаются совместимые GGUF. Расчёт идёт локально, номера страниц сохраняются. При следующем визите файл нужно будет выбрать заново.</p>
+<input id="gguf" type="file" accept=".gguf" aria-label="Файл модели GGUF"><button id="resetModel">Вернуть dpp-gpt</button></div>
+
+<h3>Чтение и продолжения</h3>
+<div class="controls">
+<label class="row">Шрифт книги <select id="typeSize"><option value="small">Мелкий</option><option value="normal" selected>Обычный</option><option value="large">Крупный</option></select></label>
+<label class="row">Предлагать продолжения после паузы <input id="autoPref" type="checkbox" checked></label>
+<label class="row">Контекст продолжения <span id="storyPref"></span></label>
+<label class="row">Контекст оценки <span id="analysisPref"></span></label>
+</div>
+<p>Полная <a class="link" href="https://huggingface.co/dikiyplayerpig/dpp-gpt-V2.25-base-260m">dpp-gpt V2.25 Base ↗</a> загружается в фоне. Около 186 МБ вместе с движком. Текст остаётся в браузере.</p>
+<div class="row"><a class="link" href="#search">К поиску →</a><a class="link" href="#neural">Проверить текст →</a></div>
+</div>
 </main>
 <footer><a href="algorithm.html">Математика</a><a href="v1.html#library">Вавилон I</a><a href="search.html">Номера Qwen</a><a href="archive.html">Архив опытов</a><a href="https://github.com/megamen32/topology-of-the-space-of-all-texts">Исходный код ↗</a></footer>
 <script type="module" src="assets/hall2.mjs"></script></body></html>

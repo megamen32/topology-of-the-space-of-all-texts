@@ -10,8 +10,8 @@ with sync_playwright() as pw:
     errors, requests = [], []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('request', lambda r: requests.append(r.url) if '/api/pages/' in r.url else None)
-    p.goto(base+'#library', wait_until='domcontentloaded')
-    p.wait_for_selector('#number:not(:empty)')
+    p.goto(base+'#search', wait_until='domcontentloaded')
+    p.wait_for_selector('#search:visible')
     assert p.input_value('#storyScope') == p.input_value('#analysisScope') == 'page'
     prefix = 'Вечером я забыл закрыть окно.\n\nУтром я увидел'
     editor = 'form textarea'
@@ -27,14 +27,31 @@ with sync_playwright() as pw:
     for width in [1440, 390]:
         p.set_viewport_size(dict(width=width, height=844))
         assert p.evaluate('document.body.scrollWidth <= innerWidth')
-    p.click('#choices>div:nth-child(2) button:first-of-type')
-    expected = (prefix+options[1]).ljust(4096)
+    root = '#trail button:first-child'
+    p.click('#choices>div:nth-child(2) .branch')
+    assert p.text_content('#selectedPath') == prefix+options[1]
+    p.wait_for_selector('#choices>div',timeout=85000)
+    child = p.text_content('#choices p span:last-child')
+    p.click(root)
+    assert p.locator('#choices p span:last-child').all_text_contents() == options
+    p.click('#choices>div:first-child .branch')
+    p.wait_for_selector('#choices>div',timeout=85000)
+    sibling = p.text_content('#choices p span:last-child')
+    p.click(root)
+    p.click('#choices>div:nth-child(2) .branch')
+    assert p.is_hidden('#cancelStory') and p.text_content('#choices p span:last-child') == child
+    assert p.evaluate('document.body.scrollWidth <= innerWidth')
+    p.click('#choices>div:first-child .openStory')
+    expected = (prefix+options[1]+child).ljust(4096)
     assert p.text_content('#paper') == expected
+    print('Two separate branches restored without inference. Nested continuation verified.',flush=True)
     number = p.text_content('#full')
     p.click('#next')
     p.goto(base+'#v2-'+number)
     p.wait_for_function('t=>document.querySelector("#paper").textContent===t', arg=expected)
     assert p.input_value(editor) == prefix
+    p.click('header a[href="#search"]')
+    p.click(root)
     p.select_option('#storyScope', 'paragraph')
     p.wait_for_function("document.querySelector('#storyStatus').textContent.includes('в контексте')")
     last = int(re.search(r'в контексте (\d+)', p.inner_text('#storyStatus'))[1])
@@ -49,19 +66,23 @@ with sync_playwright() as pw:
     p.fill(editor,near_end)
     p.click('#suggest')
     p.wait_for_selector('#choices>div',timeout=55000)
-    fill = '#choices>div:first-child button:last-child'
+    fill = '#choices>div:first-child .fill'
+    partial=near_end+p.text_content('#choices p span:last-child')
     if p.is_visible(fill):
         p.click(fill)
         p.wait_for_function("document.querySelector('#storyStatus').textContent.includes('Готово')",timeout=85000)
     else:
-        p.click('#choices>div:first-child button:first-of-type')
-    complete = near_end+p.text_content('#choices>div:first-child p span:last-child')
+        p.click('#choices>div:first-child .openStory')
+    complete = p.text_content('#paper')
+    from_tree = p.text_content('#selectedPath') + p.text_content('#choices p span:last-child')
+    assert complete.startswith(partial) and (complete==from_tree or complete==partial)
     assert len(complete) == 4096 and p.text_content('#paper') == complete
     assert not requests, requests
     print('Filled through character 4096. No shared cache request.',flush=True)
+    p.click('header a[href="#search"]')
     p.click('#byRank')
     assert p.is_hidden('#stories')
-    p.locator('#neural').evaluate('(d)=>d.open=true')
+    p.click('#search a[href="#neural"]')
     p.fill('#neuralText','Я ушёл.\n\nОн остался.')
     scores = []
     for mode in ['page','paragraph']:

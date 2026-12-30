@@ -8,15 +8,16 @@ with sync_playwright() as pw:
     calls=[]
     page.on('request',lambda r:calls.append((r.method,r.url)))
     page.on('pageerror',lambda e:print(e))
-    page.goto(base,wait_until='domcontentloaded')
+    page.goto(base+'#library',wait_until='domcontentloaded')
     page.wait_for_selector('#number:not(:empty)')
     page.wait_for_function("document.querySelector('#weights').textContent.includes('загружена')",timeout=125000)
     page.reload(wait_until='domcontentloaded')
     page.wait_for_function("document.querySelector('#weights').textContent.includes('устройстве')",timeout=20000)
     assert len([x for x in calls if x[1].endswith('.gguf')])==1
     page.click('#next')
-    assert 'кеша' in page.inner_text('form + [role=status]')
+    assert 'кеша' in page.inner_text('#notice')
     number=str(1000000+secrets.randbelow(10000000))
+    page.click('header a[href="#search"]')
     page.click('#byRank')
     page.fill('form textarea',number)
     with page.expect_response(lambda r:r.request.method=='PUT' and r.url.endswith('/'+number),timeout=12000) as sent:
@@ -27,6 +28,7 @@ with sync_playwright() as pw:
     assert response.status==200 and len(response.body())==4096
     abc=page.request.get(base+'assets/letters.json').json()
     assert ''.join(abc[b] for b in response.body())==t
+    page.click('header a[href="#search"]')
     page.click('#byText')
     page.wait_for_timeout(500)
     before=len(calls)

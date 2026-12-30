@@ -1,6 +1,8 @@
 const target=new URL('dpp-2505e7bc.gguf',import.meta.url).href
 let pending
-const message=s=>{document.getElementById('weights').textContent=s}
+const message=s=>{
+  for(const label of document.querySelectorAll('[data-weights]'))label.textContent=s
+}
 async function weights(){
   const cache=await globalThis.caches?.open('babel-model-2505e7bc').catch(()=>null)
   const local=await cache?.match(target).catch(()=>null)

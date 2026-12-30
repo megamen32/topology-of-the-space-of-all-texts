@@ -3,12 +3,31 @@ import {complete} from './stories.mjs'
 
 const $=id=>document.getElementById(id)
 const length=text=>[...text].length
+function button(label,action,style=''){
+  const b=document.createElement('button')
+  b.textContent=label
+  b.className=style
+  b.onclick=action
+  return b
+}
+function branch(parent,value){
+  const step={parent,value,children:[],index:0}
+  if(parent)step.index=parent.children.push(step)
+  return step
+}
+function path(step){
+  const steps=[]
+  for(let n=step;n;n=n.parent)steps.push(n)
+  return steps.reverse()
+}
+const textOf=step=>path(step).map(n=>n.value).join('')
+
 export function suggestions(input,book,locate){
   const alphabet=new Set(book.alphabet)
   const scope=$('storyScope'),auto=$('automatic'),choices=$('choices'),status=$('storyStatus')
-  const suggest=$('suggest'),cancel=$('cancelStory')
+  const suggest=$('suggest'),cancel=$('cancelStory'),trail=$('trail')
   const intro=status.textContent
-  let timer,active
+  let timer,active,current
   function stop(){
     if(timer){
       clearTimeout(timer)
@@ -20,15 +39,25 @@ export function suggestions(input,book,locate){
     if(active){
       active.abort()
       active=null
-      if(choices.childElementCount)suggest.textContent='Ещё варианты ↗'
       status.textContent=choices.childElementCount?'Остановлено. Можно открыть уже написанное.':'Генерация остановлена.'
     }
+    suggest.textContent=choices.childElementCount?'Ещё варианты ↗':'Предложить варианты ↗'
     cancel.hidden=true
     suggest.hidden=false
+  }
+  function schedule(){
+    if(auto.checked&&!$('search').hidden&&!suggest.disabled){
+      status.textContent='После паузы появятся продолжения…'
+      timer=setTimeout(()=>{timer=null;write()},1200)
+    }
   }
   function change(){
     stop()
     choices.replaceChildren()
+    current=branch(null,input.value)
+    $('fork').hidden=true
+    trail.replaceChildren()
+    $('selectedPath').textContent=''
     const prefix=input.value,n=length(prefix)
     suggest.textContent='Предложить варианты ↗'
     suggest.disabled=true
@@ -44,45 +73,56 @@ export function suggestions(input,book,locate){
       return
     }
     suggest.disabled=false
-    if(auto.checked){
-      status.textContent='После паузы появятся продолжения…'
-      timer=setTimeout(()=>{timer=null;write()},1200)
-    }
+    schedule()
   }
-  function card(prefix,suffix){
+  function visit(step,fill=false){
+    stop()
+    current=step
+    const prefix=textOf(current)
+    $('fork').hidden=!step.parent
+    trail.replaceChildren()
+    for(const n of path(step)){
+      const b=button(n.parent?'Вариант '+n.index:'Начало',()=>visit(n))
+      b.disabled=n===step
+      b.title=[...n.value].slice(-70).join('')
+      trail.append(b)
+    }
+    $('selectedPath').textContent=prefix
+    $('selectedPath').scrollTop=$('selectedPath').scrollHeight
+    $('selectedCount').textContent=length(prefix)+' / 4096'
+    $('openPath').onclick=()=>locate(prefix)
+    choices.replaceChildren()
+    for(const n of step.children)card(n,prefix)
+    suggest.textContent=step.children.length?'Ещё варианты ↗':'Предложить варианты ↗'
+    status.textContent='Варианты сохранены в этой вкладке. Можно выбрать другую ветку.'
+    $('stories').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+    if(fill||!step.children.length)write(fill)
+  }
+  function card(step,prefix){
     const box=document.createElement('div')
     const heading=document.createElement('small'),text=document.createElement('p')
-    const open=document.createElement('button'),fill=document.createElement('button')
-    heading.textContent='Вариант '+(choices.childElementCount+1)
+    heading.textContent='Вариант '+step.index
     const lead=document.createElement('span'),ending=document.createElement('span')
     lead.textContent=(length(prefix)>38?'…':'')+[...prefix].slice(-38).join('')
     text.append(lead,ending)
-    open.textContent='Открыть страницу →'
-    fill.textContent='Дописать до 4096'
+    const open=button('Открыть страницу →',()=>locate(prefix+step.value),'openStory')
+    const more=button(step.children.length?'Вернуться к ветке · '+step.children.length:'Продолжить отсюда ↗',()=>visit(step),'branch')
+    const fill=button('Дописать до 4096',()=>visit(step,true),'fill')
     function update(value){
-      suffix=value
+      step.value=value
       ending.textContent=value
-      text.scrollTop=text.scrollHeight
-      fill.hidden=length(prefix+value)>=4096
+      more.hidden=fill.hidden=length(prefix+value)>=4096
     }
-    open.onclick=()=>{
-      stop()
-      locate(prefix+suffix)
-      document.querySelector('article').scrollIntoView({block:'start'})
-    }
-    fill.onclick=()=>write({prefix,suffix,box,update,open})
-    box.append(heading,text,open,fill)
+    box.append(heading,text,more,open,fill)
     choices.append(box)
-    update(suffix)
+    update(step.value)
+    return {box,update,text}
   }
-  async function write(target){
+  async function write(fill=false){
     stop()
     if(suggest.disabled)return
-    const prefix=target?target.prefix+target.suffix:input.value
-    const selected=scope.value
-    const previous=new Set([...choices.querySelectorAll('p span:last-child')].map(p=>p.textContent.trim()))
-    if(!target)choices.replaceChildren()
-    else target.box.classList.add('writing')
+    const step=current,prefix=textOf(step),selected=scope.value
+    const previous=new Set(step.children.map(n=>n.value.trim()))
     active=new AbortController()
     const {signal}=active
     cancel.hidden=false
@@ -96,55 +136,56 @@ export function suggestions(input,book,locate){
           contextLabel=name+' · в контексте '+used+' из '+total+' токенов'
           report(contextLabel+' · читаем…')
         }}
-        if(target){
+        if(fill){
+          let target
           const update=value=>{
-            if(signal.aborted)return
-            target.update(target.suffix+value)
+            if(signal.aborted||!value)return
+            if(!target){
+              target=card(branch(step,value),prefix)
+              target.box.classList.add('writing')
+              choices.prepend(target.box)
+            }
+            target.update(value)
+            target.text.scrollTop=target.text.scrollHeight
             report(contextLabel+' · '+length(prefix+value)+' / 4096 знаков')
           }
           const extra=await complete(model,{...options,fill:true,progress:update})
           signal.throwIfAborted()
           update(extra)
           if(length(prefix+extra)===4096){
-            target.open.click()
+            locate(prefix+extra)
             status.textContent='Готово · все 4096 знаков восстановлены по номеру.'
           }else report('Модель закончила раньше. Можно открыть написанное или продолжить.')
           return
         }
-        const seen=new Set()
+        let count=0
         for(const temp of [0.65,0.82,0.97,0.78,1.04]){
           const suffix=await complete(model,{...options,temp:temp+Math.random()*.05,progress:value=>{
             if(signal.aborted)return
             $('draft').textContent=value
-            report(contextLabel+' · пишем вариант '+(seen.size+1)+' из 3…')
+            report(contextLabel+' · пишем вариант '+(count+1)+' из 3…')
           }})
           signal.throwIfAborted()
           $('draft').textContent=''
           const key=suffix.trim()
-          if(!key||previous.has(key)||seen.has(key))continue
-          seen.add(key)
-          card(prefix,suffix)
-          if(seen.size===3)break
+          if(!key||previous.has(key))continue
+          previous.add(key)
+          card(branch(step,suffix),prefix)
+          if(++count===3)break
         }
-        report(contextLabel+(seen.size?' · Выберите продолжение. При открытии свободное место займут пробелы.':' · Новых вариантов нет. Попробуйте изменить начало.'))
+        report(contextLabel+(count?' · Продолжите любую ветку или откройте страницу с пробелами справа.':' · Новых вариантов нет. Попробуйте изменить начало.'))
       })
     }catch(error){
       report(error.message)
     }finally{
-      if(!signal.aborted){
-        $('draft').textContent=''
-        active=null
-        cancel.hidden=true
-        suggest.hidden=false
-      }
-      if(target&&!signal.aborted)target.box.classList.remove('writing')
-      if(!signal.aborted&&choices.childElementCount)suggest.textContent='Ещё варианты ↗'
+      if(!signal.aborted){active=null;stop()}
     }
   }
   cancel.onclick=stop
   suggest.onclick=()=>write()
-  scope.onchange=auto.onchange=$('gguf').onchange=change
-  $('resetModel').addEventListener('click',change)
-  for(const id of ['evaluate','analyzePage'])$(id).addEventListener('click',stop)
+  scope.onchange=()=>{stop();schedule()}
+  auto.onchange=()=>{stop();if(!current.children.length)schedule()}
+  $('gguf').addEventListener('change',stop)
+  for(const id of ['resetModel','evaluate','analyzePage'])$(id).addEventListener('click',stop)
   return {change,stop}
 }
