@@ -185,7 +185,7 @@ export function suggestions(input,book,locate){
   suggest.onclick=()=>write()
   scope.onchange=()=>{stop();schedule()}
   auto.onchange=()=>{stop();if(!current.children.length)schedule()}
-  $('gguf').addEventListener('change',stop)
-  for(const id of ['resetModel','evaluate','analyzePage'])$(id).addEventListener('click',stop)
+  document.addEventListener('modelchange',stop)
+  for(const id of ['evaluate','analyzePage'])$(id).addEventListener('click',stop)
   return {change,stop}
 }

@@ -161,15 +161,47 @@ body:not([data-view=menu]):before{content:'';position:fixed;inset:0;z-index:-1;b
 #preferences input[type=checkbox]{accent-color:var(--gold);width:20px;height:20px}
 #preferences [data-model],#customModel,#neural [data-model]{overflow-wrap:anywhere}
 #preferences #gguf::file-selector-button{padding:10px;cursor:pointer;background:#332818;border:1px solid var(--hair);color:var(--gold)}
-#preferences #resetModel{color:var(--gold)}
+
 #preferences .row:last-child{justify-content:flex-start}
 .models{margin:0 0 16px;gap:8px}
 body[data-size=large] :is(#paper,.facsimile){font-size:clamp(23px,2vw,29px)}
 body[data-size=small] :is(#paper,.facsimile){font-size:17px}
 @media(max-width:470px){#preferences label{font-size:14px}#preferences .row{gap:10px}#preferences label:nth-child(2){flex-wrap:nowrap}}
 
-.modelTitle{font:clamp(23px,3vw,32px) Babel;color:var(--gold);margin-bottom:10px}
 #preferences .row.modelTitle{justify-content:space-between}
-#preferences #extra{border-bottom:1px solid var(--hair);padding-bottom:20px}
-#preferences #extra h3{margin-top:20px}
+#preferences .modelTitle h3{margin:0}
+#preferences .modelNote{margin:8px 0 20px}
+#modelSettings{border:none;margin:0;padding:0;min-width:0}
+#presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#presets button{
+  display:grid;grid-template-rows:auto 1fr auto;align-content:start;text-align:left;
+  padding:18px 15px;gap:4px;position:relative;overflow:hidden;
+  background:#101719a8;border:1px solid var(--hair);border-radius:6px;
+  color:var(--ink);font:14px/1.45 system-ui;transition:background .22s,border-color .22s
+}
+#presets button:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:var(--gold);width:var(--loaded,0)}
+#presets button:enabled:hover{border-color:var(--gold);background:#342a1d99}
+#presets button[aria-pressed=true]{opacity:1;border-color:var(--gold);background:#44311ba1}
+#presets strong{font:26px/1.14 Babel}
+#presets span{font-size:13px;color:#d0cbc0}
+#presets .modelAction,#cancelModel{color:var(--gold);font:500 15px/1.4 system-ui}
+#presets .modelAction{margin-top:16px}
+.modelState{display:flex;align-items:center;gap:6px;min-height:44px;font-size:14px;color:#d0cbc0;overflow-wrap:anywhere}
+#cancelModel{margin-left:auto}
+#preferences #modelError{color:#ffbf98;margin-top:0;font-size:15px}
+#modelError:empty{display:none}
+#preferences #extra{border-block:1px solid var(--hair);padding:0}
+#preferences #extra[open]{padding-bottom:18px}
+#extra summary{padding:14px 0}
+#extra p{margin-top:0}
+@media(max-width:740px){
+  #presets{grid-template-columns:1fr;gap:8px}
+  #presets button{grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:2px 6px;padding:13px}
+  #presets strong{font-size:23px}
+  #presets .modelAction{grid-column:2;grid-row:1/3;align-self:center;margin:0;font-size:14px}
+  #presets span{font-size:12px}
+  #preferences .modelTitle h3{font-size:25px}
+  #preferences .modelNote{font-size:14px}
+  #preferences{padding-top:18px}
+}
 @media(max-width:360px){header .brand{font-size:18px}header nav{gap:9px;font-size:12px}}

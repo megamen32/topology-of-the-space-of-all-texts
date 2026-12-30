@@ -1,5 +1,9 @@
+import {standard,ready} from './preload.mjs'
+import {isQwen35} from './stories.mjs'
+
 // The same teacher-forcing pass is used in the reader and to break ties in the first shell.
 export async function measure(model,text,progress=()=>{},signal,scope='page'){
+  const boundary=isQwen35(model)?model.getEOS():model.getBOS()
   let bits=0,count=0,done=0
   const whole=scope==='page'
   const info=model.getLoadedContextInfo?.()
@@ -17,7 +21,7 @@ export async function measure(model,text,progress=()=>{},signal,scope='page'){
         await model.kvClear()
         await model.decode(tokens.slice(i-keep-1,i-1),{skipLogits:true,abortSignal:signal})
       }
-      await model.decode([i?tokens[i-1]:model.getBOS()],{})
+      await model.decode([i?tokens[i-1]:boundary],{})
       let actual=(await model.getLogits(512)).find(it=>it.token===tokens[i])
       if(!actual)actual=(await model.getLogits(-1)).find(it=>it.token===tokens[i])
       if(!(actual?.p>0))throw Error('Не удалось вычислить вероятность токена')
@@ -31,42 +35,58 @@ export async function measure(model,text,progress=()=>{},signal,scope='page'){
 }
 const $=id=>document.getElementById(id)
 const url=name=>new URL(name,import.meta.url).href
-let loaded,controller,activeFile
-async function start(file,report,signal){
+let loaded,controller,active,chosen=standard
+async function start(model,report,signal){
+  const weights=model.file||await ready()
+  signal.throwIfAborted()
   const {Wllama}=await import('./wllama-2.4.js')
   const m=new Wllama({'single-thread/wllama.wasm':url('wllama-2.4.wasm')})
-  if(file&&(!file.name.toLowerCase().endsWith('.gguf')||file.size>1000000000))throw Error('Выберите GGUF до 1 ГБ')
-  const weights=file||await (await import('./preload.mjs')).ready()
-  signal.throwIfAborted()
-  report('Запускаем модель в WebAssembly…')
+  report('Запускаем '+model.name+'…')
   try{
     await m.loadModel([weights],{n_ctx:4096,n_threads:1,n_batch:64})
   }catch(e){
     await m.exit().catch(()=>{})
     throw Error('Не удалось открыть модель. Проверьте совместимость GGUF и доступную память.')
   }
-  activeFile=file
   return m
 }
-// Only one operation may mutate the WASM decoder and its KV cache at a time.
+// Loading, switching and using the single WASM decoder share one queue.
 let queue=Promise.resolve()
-export function withModel(signal,report,run){
-  const file=$('gguf').files[0]
-  const job=queue.then(async()=>{
-    signal.throwIfAborted()
-    if(loaded&&file!==activeFile){
-      await loaded.exit()
-      loaded=null
-    }
-    if(!loaded){
-      report('Готовим модель…')
-      loaded=await start(file,report,signal)
-    }
-    signal.throwIfAborted()
-    return run(loaded,file?.name||'dpp-gpt V2.25 Base')
-  })
+function enqueue(run){
+  const job=queue.then(run)
   queue=job.catch(()=>{})
   return job
+}
+async function release(){
+  const old=loaded
+  loaded=active=null
+  await old?.exit().catch(()=>{})
+}
+export function selectModel(model,signal,report,restore=false){
+  return enqueue(async()=>{
+    signal.throwIfAborted()
+    await release()
+    if(!restore&&model!==standard){
+      loaded=await start(model,report,signal)
+      if(signal.aborted){await release();signal.throwIfAborted()}
+      active=model
+    }
+    signal.throwIfAborted()
+    chosen=model
+  })
+}
+export function withModel(signal,report,run){
+  return enqueue(async()=>{
+    signal.throwIfAborted()
+    if(active!==chosen){
+      await release()
+      report('Готовим модель…')
+      loaded=await start(chosen,report,signal)
+      active=chosen
+    }
+    signal.throwIfAborted()
+    return run(loaded,chosen.name)
+  })
 }
 export async function analyze(text,label){
   if(controller)return
@@ -74,7 +94,7 @@ export async function analyze(text,label){
   controller=new AbortController()
   const signal=controller.signal
   $('evaluate').disabled=$('analyzePage').disabled=true
-  $('analysisScope').disabled=$('gguf').disabled=$('resetModel').disabled=true
+  $('analysisScope').disabled=$('modelSettings').disabled=true
   stop.hidden=false
   stop.onclick=()=>controller.abort()
   output.textContent='Подготовка модели…'
@@ -116,5 +136,5 @@ export async function analyze(text,label){
       output.textContent=result.join('\n')
     })
   }catch(e){output.textContent=signal.aborted?'Оценка остановлена':e.message}
-  finally{$('analysisScope').disabled=$('gguf').disabled=$('resetModel').disabled=false;controller=null;stop.hidden=true;$('evaluate').disabled=$('analyzePage').disabled=false}
+  finally{$('analysisScope').disabled=$('modelSettings').disabled=false;controller=null;stop.hidden=true;$('evaluate').disabled=$('analyzePage').disabled=false}
 }

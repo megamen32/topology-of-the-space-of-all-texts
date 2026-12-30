@@ -172,11 +172,21 @@ window.addEventListener('load', () => {
 <a class="link" href="#challenge">Опыт с перевёрнутой фразой →</a></div>
 <div data-screen id="preferences" class="room" hidden>
 <h2>Настройки</h2>
-<div class="row modelTitle"><span data-model></span><a href="#search" class="link">К поиску →</a></div>
-<div id="modelMessage" role="status" data-weights>dpp-gpt · подготовка</div>
-<div id="extra"><h3>Своя модель до 1 ГБ</h3>
-<p><a class="link" href="https://huggingface.co/mradermacher/Llama-3.2-1B-CPT-Russian-GGUF/resolve/1d4ce406d8a148237469519f8f9d2823d49ace35/Llama-3.2-1B-CPT-Russian.Q4_K_M.gguf">Скачать Llama 3.2 1B CPT Russian · 808 МБ ↗</a></p><p>Файл GGUF действует до перезагрузки. Он меняет подсказки и оценки, номера страниц остаются прежними.</p>
-<input id="gguf" type="file" accept=".gguf" aria-label="Файл модели GGUF"><button id="resetModel">Вернуть dpp-gpt</button></div>
+<div class="row modelTitle"><h3>Модель для текста</h3><a href="#search" class="link">К поиску →</a></div>
+<p class="modelNote">Модель продолжает и оценивает текст в вашем браузере. Номера страниц сохраняются.</p>
+<fieldset id="modelSettings" aria-label="Выбор модели">
+<div id="presets"></div>
+<div class="modelState">
+<span id="modelMessage" role="status" data-weights>dpp-gpt · подготовка</span>
+<span id="modelCurrent" role="status" hidden></span>
+<span id="modelTask" role="status"></span>
+<button id="cancelModel" hidden>Отменить</button>
+</div>
+<p id="modelError" role="alert"></p>
+<details id="extra"><summary>Своя модель GGUF</summary>
+<p>Выберите совместимый файл до 1 ГБ. Он останется на устройстве и будет действовать до перезагрузки.</p>
+<input id="gguf" type="file" accept=".gguf" aria-label="Файл модели GGUF"></details>
+</fieldset>
 
 <h3>Чтение и продолжения</h3>
 <div class="controls">
@@ -185,7 +195,7 @@ window.addEventListener('load', () => {
 <label class="row">Контекст продолжения <span id="storyPref"></span></label>
 <label class="row">Контекст оценки <span id="analysisPref"></span></label>
 </div>
-<p><a class="link" href="https://huggingface.co/dikiyplayerpig/dpp-gpt-V2.25-base-260m">dpp-gpt V2.25 Base ↗</a> · 186 МБ вместе с движком. Текст остаётся в браузере.</p>
+
 <div class="row"><a class="link" href="#search">К поиску →</a><a class="link" href="#neural">Проверить текст →</a></div>
 </div>
 </main>

@@ -2,7 +2,7 @@ import {examples} from './examples.mjs'
 import {reader} from './book.mjs'
 import {suggestions} from './suggestions.mjs'
 import {publicPage,warm} from './pool.mjs'
-import './preload.mjs'
+import {modelSettings} from './presets.mjs'
 import {loadEdition,limit} from './order2.mjs'
 const $=id=>document.getElementById(id)
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -72,16 +72,7 @@ function preferences(){
   const size=()=>document.body.dataset.size=$('typeSize').value
   $('typeSize').onchange=size
   size()
-  const file=$('gguf')
-  function selected(){
-    const name=file.files[0]?.name||'dpp-gpt V2.25 Base'
-    for(const label of document.querySelectorAll('[data-model]'))label.textContent=name
-    $('weights').hidden=!!file.files.length
-    $('customModel').textContent=file.files.length?name:''
-  }
-  file.addEventListener('change',selected)
-  $('resetModel').onclick=()=>{file.value='';selected()}
-  selected()
+  modelSettings()
 }
 preferences()
 function run(book){

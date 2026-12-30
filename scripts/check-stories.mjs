@@ -39,3 +39,14 @@ await measure({...model,tokenize:async()=>Array(12).fill(2),getLoadedContextInfo
   decode:async(tokens,opts)=>{if(opts.skipLogits)shifted.push(tokens)}},input)
 assert.deepEqual(shifted,[[2,2,2],[2,2,2]])
 console.log('common prefix reuse, overlapping windows OK')
+const contexts=[]
+const qwen={...model,getBOS:()=>11,getEOS:()=>248044,
+  getModelMetadata:()=>({meta:{'general.architecture':'qwen35'}}),
+  decode:async t=>contexts.push(t.slice())}
+const branches={}
+for(let i=0;i<2;i++)await complete(qwen,{...opts,cache:branches})
+assert.deepEqual(contexts,[[2,3],[4],[2,3],[4]])
+contexts.length=0
+await measure(qwen,input)
+assert.deepEqual(contexts,[[248044],[2]])
+console.log('Qwen3.5 starts at a document boundary and replays each branch')

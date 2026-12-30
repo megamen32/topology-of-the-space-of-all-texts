@@ -10,6 +10,12 @@ export function allowed(text,alphabet){
   return Array.from(text,c=>alphabet.has(c)?c:' ').join('')
 }
 
+// Qwen3.5 Base has no BOS. The hybrid recurrent state cannot be rewound
+// to the shared prefix like an ordinary attention cache.
+export function isQwen35(model){
+  return model.getModelMetadata?.().meta?.['general.architecture']==='qwen35'
+}
+
 export async function complete(model,{prefix,scope,alphabet,signal,cache={},fill=false,
   temp=0.76,progress=()=>{},context=()=>{}}){
   signal.throwIfAborted()
@@ -19,7 +25,8 @@ export async function complete(model,{prefix,scope,alphabet,signal,cache={},fill
   const windowSize=Math.min(info.n_ctx,info.n_ctx_train||info.n_ctx)
   const prompt=contextText(prefix,scope)
   const tokens=await model.tokenize(prompt,false)
-  if(model.getBOS()>=0)tokens.unshift(model.getBOS())
+  const hybrid=isQwen35(model)
+  if(!hybrid&&model.getBOS()>=0)tokens.unshift(model.getBOS())
   const history=tokens.slice(-windowSize)
   if(!history.length)throw Error('Напишите начало текста.')
   context(history.length,tokens.length)
@@ -29,7 +36,7 @@ export async function complete(model,{prefix,scope,alphabet,signal,cache={},fill
     signal.throwIfAborted()
     // Within a single job, replay the last shared token to refresh the logits.
     let keep=0
-    while(keep<history.length-1 && cache.tokens?.[keep]===history[keep])keep++
+    while(!hybrid&&keep<history.length-1 && cache.tokens?.[keep]===history[keep])keep++
     if(keep){
       try{await model.kvRemove(keep,-1)}catch{keep=0}
     }
