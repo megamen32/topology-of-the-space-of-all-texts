@@ -10,6 +10,9 @@ with sync_playwright() as pw:
     page.wait_for_function("document.querySelector('#progress').textContent.includes('обратном') && !document.querySelector('#evaluate').disabled",timeout=90000)
     result=page.inner_text('#progress')
     print(result)
+    shown=page.locator('#neuralChart span').all_text_contents()
+    assert len(shown)==2 and shown[0].split()[::-1]==shown[1].split()
+    assert page.locator('#neuralChart>div>div').count()==2
     assert 'токенов' in result and 'обратном' in result
     page.fill('#neuralText','Вчера сосед принёс нам банку варенья.')
     page.click('#evaluate')

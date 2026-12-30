@@ -32,7 +32,7 @@ export function suggestions(input,book,locate){
     if(timer){
       clearTimeout(timer)
       timer=null
-      status.textContent='Можно запросить продолжения кнопкой.'
+      status.textContent='Нажмите «Предложить варианты».'
     }
     $('draft').textContent=''
     choices.querySelector('.writing')?.classList.remove('writing')
@@ -61,7 +61,7 @@ export function suggestions(input,book,locate){
     const prefix=input.value,n=length(prefix)
     suggest.textContent='Предложить варианты ↗'
     suggest.disabled=true
-    status.textContent=auto.checked?intro:'Запустите продолжение кнопкой, когда будете готовы.'
+    status.textContent=auto.checked?intro:'Введите начало и нажмите «Предложить варианты».'
     if($('stories').hidden||!prefix.trim())return
     if(n>=4096){
       status.textContent=n===4096?'Страница заполнена.':'На странице помещается 4096 знаков.'
@@ -94,7 +94,7 @@ export function suggestions(input,book,locate){
     choices.replaceChildren()
     for(const n of step.children)card(n,prefix)
     suggest.textContent=step.children.length?'Ещё варианты ↗':'Предложить варианты ↗'
-    status.textContent='Варианты сохранены в этой вкладке. Можно выбрать другую ветку.'
+    status.textContent='Выберите ветку. Изменение начала сбросит все варианты.'
     $('stories').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
     if(fill||!step.children.length)write(fill)
   }
@@ -173,7 +173,7 @@ export function suggestions(input,book,locate){
           card(branch(step,suffix),prefix)
           if(++count===3)break
         }
-        report(contextLabel+(count?' · Продолжите любую ветку или откройте страницу с пробелами справа.':' · Новых вариантов нет. Попробуйте изменить начало.'))
+        report(contextLabel+(count?'':' · Новых вариантов нет.'))
       })
     }catch(error){
       report(error.message)

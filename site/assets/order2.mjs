@@ -80,6 +80,22 @@ export async function engine(binary,data,alphabet,order=null){
     const text=encode(input)
     return {text,rank:rank(),k:bits.reduce((a,b)=>a+b,0)}
   }
+  // The opening eight characters have a separate permutation. Later positions
+  // can be inspected directly by decoding their all-zero (first choice) byte.
+  function trace(prefix,variants){
+    const i=[...prefix].length
+    if(i<8||i>=4096)throw RangeError('Выберите от 8 до 4095 знаков.')
+    encode(prefix)
+    code.fill(0,8*i,8*i+8)
+    m.transduce(0)
+    const predicted=alphabet[page[i]]
+    return [...new Set([predicted,...variants])].map(char=>{
+      if(!indices.has(char))throw RangeError('Выберите знак из алфавита.')
+      const result=find(prefix+char)
+      const binary=code.slice(8*i,8*i+8).reverse().join('')
+      return {...result,char,bits:binary}
+    })
+  }
   function score(input){
     encode(input)
     return bits.reduce((a,b)=>a+b,0)
@@ -96,5 +112,14 @@ export async function engine(binary,data,alphabet,order=null){
     return {text:Array.from(bytes,i=>alphabet[i]).join(''),rank,k,neural:order[Number(rank)]?.bits,cached:true}
   }
   const encodePage=text=>Uint8Array.from([...text],c=>indices.get(c))
-  return {open,find,score,layer,alphabet,cached,encodePage}
+  return {open,find,trace,score,layer,alphabet,cached,encodePage}
+}
+
+export async function loadEdition(){
+  const files=await Promise.all(['language.wasm','language.bin','letters.json','neural-order.json'].map(async file=>{
+    const r=await fetch(new URL(file,import.meta.url))
+    if(!r.ok)throw Error('Не удалось загрузить библиотеку. Обновите страницу.')
+    return file.endsWith('json')?r.json():r.arrayBuffer()
+  }))
+  return engine(...files)
 }

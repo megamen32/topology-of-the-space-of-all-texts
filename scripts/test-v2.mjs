@@ -41,3 +41,16 @@ assert.throws(()=>book.open(limit))
 assert.throws(()=>book.find('🦉'))
 assert.throws(()=>book.find('а'.repeat(4097)))
 console.log('verified exact inverse')
+for(const prefix of ['На улице шёл сне','Сегодня 😂 я купил','Вечерело.\n\n']){
+  const rows=book.trace(prefix,['г','ж','☕'])
+  assert.equal(rows[0].bits,'00000000')
+  assert.equal(new Set(rows.map(r=>r.char)).size,rows.length)
+  for(const row of rows){
+    const text=prefix+row.char
+    assert.equal(book.find(text).rank,row.rank)
+    assert.equal(book.open(row.rank).text,row.text)
+    assert.match(row.bits,/^[01]{8}$/)
+  }
+}
+assert.throws(()=>book.trace('а',[]))
+console.log('real next-character codes verified against page addresses')

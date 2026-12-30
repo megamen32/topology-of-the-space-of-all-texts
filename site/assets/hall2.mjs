@@ -1,8 +1,9 @@
+import {examples} from './examples.mjs'
 import {reader} from './book.mjs'
 import {suggestions} from './suggestions.mjs'
 import {publicPage,warm} from './pool.mjs'
 import './preload.mjs'
-import {engine,limit} from './order2.mjs'
+import {loadEdition,limit} from './order2.mjs'
 const $=id=>document.getElementById(id)
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
 const status=$('notice'), input=document.querySelector('textarea')
@@ -29,12 +30,7 @@ const obs=new IntersectionObserver(entries=>{
     }else if(entry.isIntersecting) entry.target.classList.add('show')
   }
 })
-obs.observe(canvas);obs.observe(document.querySelector('.scale'))
-const fetchAsset=async file=>{
-  const r=await fetch(new URL(file,import.meta.url))
-  if(!r.ok)throw Error('Не удалось загрузить модель. Обновите страницу.')
-  return file.endsWith('json')?r.json():r.arrayBuffer()
-}
+obs.observe(canvas)
 function randomRank(){
   const data=crypto.getRandomValues(new Uint8Array(4096))
   return BigInt('0x'+Array.from(data,x=>x.toString(16).padStart(2,'0')).join(''))
@@ -90,25 +86,8 @@ function preferences(){
 preferences()
 function run(book){
   const pages=reader(),dialog=$('settings')
-  let shared=false,current,byText=true,sample=false
-  const noise=Array.from(crypto.getRandomValues(new Uint8Array(480)),x=>book.alphabet[x]).join(''), first=book.open(0n).text
-  $('noise').textContent=noise.slice(0,480)
-  $('switch').onclick=()=>{
-    sample=!sample
-    $('sampleLabel').textContent=sample?'Начало библиотеки · № 0':'Случайная страница'
-    $('switch').textContent=sample?'Вернуть шум ↺':'Показать начало библиотеки →'
-    const target=Array.from(sample?first:noise).slice(0,450)
-    const old=Array.from($('noise').textContent)
-    const start=performance.now()
-    const showing=sample
-    const frame=now=>{
-      if(showing!==sample)return
-      const i=motion?Math.round((now-start)*.35):450
-      $('noise').textContent=target.slice(0,i).concat(old.slice(i,450)).join('')
-      if(i<450)requestAnimationFrame(frame)
-    }
-    requestAnimationFrame(frame)
-  }
+  let shared=false,current,byText=true
+  const demo=examples(book,display,randomRank)
   $('letters').textContent='Алфавит · пробел и перенос строки показаны как ␣ и ↵\n'+book.alphabet.join('').replace(' ','␣').replace('\n','↵')
   function browse(rank){
     const result=publicPage(book,rank)
@@ -128,7 +107,7 @@ function run(book){
     }
     if(current!==undefined && location.hash.startsWith('#v2-') && location.hash!=='#v2-'+rank)history.replaceState(null,'','#library')
     $('depth').value=result.k
-    $('amount').textContent='Штраф · '+result.k
+    $('amount').textContent=result.k
     current=rank
     const s=String(rank)
     $('number').classList.toggle('long',s.length>9)
@@ -137,9 +116,9 @@ function run(book){
     pages.load(result.text)
     $('prev').disabled=!rank
     $('next').disabled=rank===limit-1n
-    $('score').textContent='Штраф · '+result.k+' / 32 761   ·   Цифр в номере · '+s.length
+    $('score').textContent='Единиц · '+result.k+' / 32 761   ·   Цифр в номере · '+s.length
     if(result.neural)$('score').textContent+=' · dpp-gpt · '+result.neural.toLocaleString('ru')+' бит'
-    status.textContent=message||'Номер восстановлен локально · Вавилон II'
+    status.textContent=message||'4096 знаков'
     return result
   }
   function parse(s){
@@ -151,7 +130,7 @@ function run(book){
       if(!text)throw Error('Введите текст для поиска.')
       const found=book.find(text)
       if(display(found.rank).text!==found.text)throw Error('Номер не прошёл обратную проверку')
-      status.textContent='Нашли и восстановили по номеру · совпали все 4096 знаков с учётом пробелов.'
+      status.textContent='Проверили по номеру · совпали все 4096 знаков.'
     }catch(error){$('searchError').textContent=error.message}
   }
   const stories=suggestions(input,book,locate)
@@ -161,15 +140,17 @@ function run(book){
     $('stories').hidden=!text
     $('byText').ariaPressed=String(text);$('byRank').ariaPressed=String(!text)
     input.value=''
-    input.placeholder=text?'Напишите фразу, которую ещё никто не произносил…':'Введите номер, например 32'
+    input.placeholder=text?'Например, «Дома меня ждал кот.»':'Введите номер, например 32'
     input.inputMode=text?'text':'numeric'
-    $('go').textContent=text?'Найти как есть →':'Открыть →'
+    $('go').textContent=text?'Открыть страницу →':'Открыть →'
     input.oninput()
   }
   input.oninput=()=>{
     $('searchError').textContent=''
     stories.change()
-    $('hint').textContent=byText?[...input.value].length+' / 4096 · дополним справа пробелами':'От 0 до 2³²⁷⁶⁸ − 1'
+    demo.preview(byText?input.value:'')
+    const n=[...input.value].length
+    $('hint').textContent=byText?(n>0&&n<4096?n+' + '+(4096-n)+' пробелов справа':n+' / 4096'):'От 0 до 2³²⁷⁶⁸ − 1'
   }
   $('byText').onclick=()=>mode(true)
   $('byRank').onclick=()=>mode(false)
@@ -184,32 +165,11 @@ function run(book){
   }
   function changeLayer(k){
     const result=book.layer(k,Number(current&127n))
-    display(result.rank,'Одна из страниц с выбранным штрафом. Расчёт ведётся заново по мере чтения.',result)
+    display(result.rank,'Единиц в коде страницы — '+result.k,result)
   }
   $('depth').onchange=()=>changeLayer(+$('depth').value)
-  $('depth').oninput=()=>$('amount').textContent='Штраф · '+$('depth').value
+  $('depth').oninput=()=>$('amount').textContent=$('depth').value
   for(const button of document.querySelectorAll('[data-k]'))button.onclick=()=>changeLayer(+button.dataset.k)
-  function compare(){
-    const phrase=$('phrase').value
-    const out=$('outcome')
-    out.replaceChildren()
-    try{
-      if(!phrase)throw Error('Введите фразу для сравнения.')
-      const pair=[phrase,[...phrase].reverse().join('')].map(t=>book.find(t))
-      for(const [i,result] of pair.entries()){
-        const b=document.createElement('button')
-        b.textContent=(i?'Задом наперёд':'Исходный текст')+' · штраф '+result.k+' ↗'
-        b.onclick=()=>display(result.rank)
-        const line=document.createElement('div')
-        line.style.setProperty('--extent',100*result.k/Math.max(1,pair[0].k,pair[1].k)+'%')
-        out.append(b,line)
-      }
-      out.append(pair[0].k===pair[1].k?'Поровну. Порядок определяют позиции единиц в коде и номер ветви.':
-        pair[0].k<pair[1].k?'Исходная фраза стоит раньше.':'Перевёртыш оказался раньше. Предсказуемость подвела.')
-    }catch(error){out.textContent=error.message}
-  }
-  $('compare').onclick=compare
-  $('counter').onclick=()=>{$('phrase').value='снег';compare()}
   $('prev').onclick=()=>(shared?browse:display)(current-1n)
   $('next').onclick=()=>(shared?browse:display)(current+1n)
   $('random').onclick=()=>display(randomRank())
@@ -252,6 +212,7 @@ function run(book){
     const screen=screens.find(el=>el.id===id)||$('menu')
     document.body.dataset.view=screen.id
     for(const el of screens)el.hidden=el!==screen
+    demo.show(screen.id)
     if(screen.id==='hundred')list()
     if(screen.id==='library')pages.layout()
     document.title=screen.id==='menu'?'Вавилон · Библиотека всех текстов':
@@ -284,8 +245,7 @@ function run(book){
   })
 }
 document.querySelector('form').onsubmit=e=>e.preventDefault()
-Promise.all(['language.wasm','language.bin','letters.json','neural-order.json'].map(fetchAsset))
-  .then(files=>engine(...files)).then(run).catch(e=>{
+loadEdition().then(run).catch(e=>{
     document.body.classList.remove('opening')
     const error=document.createElement('p')
     error.role='alert'

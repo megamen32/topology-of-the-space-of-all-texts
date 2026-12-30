@@ -79,6 +79,7 @@ export async function analyze(text,label){
   stop.onclick=()=>controller.abort()
   output.textContent='Подготовка модели…'
   try{
+    $('neuralChart').replaceChildren()
     if(!text.trim())throw Error('Введите фразу для оценки')
     if([...text].length>4096)throw Error('Введите не более 4096 знаков')
     const scope=$('analysisScope').value
@@ -86,11 +87,30 @@ export async function analyze(text,label){
       const format=value=>value.toLocaleString('ru',{maximumFractionDigits:2})
       const parts=label?[text]:[text,text.split(/(\s+)/).map((w,i,a)=>i%2?w:a[a.length-i-1]).join('')]
       const result=[modelName+' · '+(scope==='page'?'единый текст':'по абзацам')]
+      const bars=parts.map(t=>{
+        const row=document.createElement('div')
+        const line=document.createElement('div'),excerpt=document.createElement('span')
+        excerpt.textContent=t
+        row.append(excerpt,line)
+        $('neuralChart').append(row)
+        return line
+      })
+      const costs=parts.map(()=>0)
+      function draw(i,bits){
+        costs[i]=bits
+        const max=Math.max(1,...costs)
+        for(const [j,line] of bars.entries()){
+          line.style.setProperty('--extent',100*costs[j]/max+'%')
+          line.textContent=costs[j]?format(costs[j])+' бит':''
+        }
+      }
       for(const [i,t] of parts.entries()){
         const name=label||(i?'Слова в обратном порядке':'Ваша фраза')
         const {bits,count}=await measure(m,t,(pc,n,b)=>{
+          draw(i,b)
           output.textContent=[...result,name+' · '+pc+'% · токенов '+n+' · '+format(b)+' бит'].join('\n')
         },signal,scope)
+        draw(i,bits)
         result.push(name+' · '+format(bits)+' бит · токенов '+count)
       }
       output.textContent=result.join('\n')

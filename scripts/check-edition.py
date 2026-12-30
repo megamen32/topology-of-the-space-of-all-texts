@@ -46,7 +46,7 @@ with sync_playwright() as pw:
         page.click('#compare')
         assert 'раньше' in page.text_content('#outcome')
         page.click('#counter')
-        assert 'подвела' in page.text_content('#outcome')
+        assert 'Перевёрнутый текст стоит раньше' in page.text_content('#outcome')
         page.goto(base+'algorithm.html',wait_until='domcontentloaded')
         page.click('[data-n="34"]')
         assert page.inner_text('#exponent')=='81'
