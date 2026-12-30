@@ -22,6 +22,11 @@ MODEL=json.loads((ROOT/'models/student_fsm_v1/student_fsm_v1.json').read_text(en
 ALPHA=MODEL['alphabet']; ASET=set(ALPHA); IDX={c:i for i,c in enumerate(ALPHA)}
 emoji_re=re.compile(r'\p{Emoji}')
 app=Flask(__name__, static_folder=str(SITE), static_url_path='')
+if (SITE/'assets/language.wasm').exists():
+    sys.path.insert(0,str(ROOT/'lib/reader-v2'))
+    from reader_pool import bind
+    reader_pool=bind(app,SITE/'assets')
+QWEN_GPU_UNIFIED = os.environ.get("BABEL_GPU_UNIFIED") == "1"
 qwen_page_cache = PageCache.from_environment()
 qwen_jobs = QwenJobs(page_cache=qwen_page_cache)
 qwen35_jobs = QwenJobs(Qwen35Client, endpoint_variable="BABEL_QWEN35_ENDPOINT",
@@ -350,6 +355,9 @@ def qwen_alphabet():
 
 def qwen_reply(data, code, job_id=None, mode=QWEN_MODE):
     payload = dict(data, mode=mode)
+    if QWEN_GPU_UNIFIED and mode == QWEN_MODE and "edition" in payload:
+        # Keep the historical response identifier for clients with old URLs.
+        payload["edition"] = qwen_jobs.edition
     if job_id:
         payload['job_id'] = job_id
     response = jsonify(payload)
@@ -361,7 +369,7 @@ def qwen_reply(data, code, job_id=None, mode=QWEN_MODE):
 
 def submit_qwen(operation, body):
     mode = body.get("mode", QWEN_MODE)
-    jobs = qwen35_jobs if mode == MODE_35 else qwen_jobs
+    jobs = qwen35_jobs if QWEN_GPU_UNIFIED or mode == MODE_35 else qwen_jobs
     # Mode is in the JSON body. Flask has cached its bytes; legacy rank accepts long texts.
     if len(request.get_data()) > QWEN_BODY_LIMIT:
         return qwen_reply({'error': 'Запрос Qwen превышает 64 КиБ.'}, 413, mode=mode)
@@ -378,7 +386,7 @@ def submit_qwen(operation, body):
 
 @app.get('/api/qwen/jobs/<job_id>')
 def qwen_job(job_id):
-    data, code = qwen_jobs.poll(job_id)
+    data, code = (qwen35_jobs if QWEN_GPU_UNIFIED else qwen_jobs).poll(job_id)
     return qwen_reply(data, code, job_id)
 
 @app.get('/api/qwen35/jobs/<job_id>')

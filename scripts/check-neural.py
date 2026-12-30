@@ -8,7 +8,7 @@ with sync_playwright() as pw:
     page.goto(sys.argv[1]+'#neural',wait_until='domcontentloaded')
     page.locator('#neural').evaluate('(d)=>d.open=true')
     page.click('#evaluate')
-    page.wait_for_function("document.querySelector('#progress').textContent && !document.querySelector('#evaluate').disabled",timeout=90000)
+    page.wait_for_function("document.querySelector('#progress').textContent.includes('обратном') && !document.querySelector('#evaluate').disabled",timeout=90000)
     result=page.inner_text('#progress')
     print(result)
     assert 'токенов' in result and 'обратном' in result

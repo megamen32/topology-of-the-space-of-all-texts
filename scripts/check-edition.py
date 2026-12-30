@@ -7,8 +7,8 @@ with sync_playwright() as pw:
     for width,height in [(1440,900),(390,844)]:
         page=browser.new_page(viewport=dict(width=width,height=height),reduced_motion='reduce')
         errors=[]
-        page.on('pageerror', lambda e:errors.append(str(e)))
-        page.on('request',lambda r:errors.append(r.url) if '/api/' in r.url and r.url.startswith(base) else None)
+        page.on('pageerror', lambda e:(print(str(e)[:190],flush=True),errors.append(str(e))))
+        page.on('request',lambda r:errors.append(r.url) if '/api/' in r.url and '/api/pages/v2/' not in r.url and r.url.startswith(base) else None)
         page.goto(base,wait_until='domcontentloaded')
         page.wait_for_selector('#number:not(:empty)',timeout=20000)
         page.evaluate('document.fonts.ready')
@@ -49,8 +49,10 @@ with sync_playwright() as pw:
         assert page.evaluate('document.body.scrollWidth<=innerWidth')
         assert not errors,errors
         print(width,len(number),'digits, round trip and animation OK')
-        page.goto(base+'#v1-32',wait_until='domcontentloaded')
-        page.wait_for_selector('#number:not(:empty)')
+        page.goto(base+'#v1-32',wait_until='commit')
+        page.wait_for_url('**/v1.html#v1-32',wait_until='load')
+        page.wait_for_selector('#number:not(:empty)',timeout=15000)
+        assert not errors,errors
         assert page.text_content('#paper').startswith('Ветер с моря')
         page.close()
     browser.close()

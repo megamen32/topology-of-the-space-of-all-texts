@@ -26,24 +26,22 @@ export async function measure(model,text,progress=()=>{},signal){
 }
 const $=id=>document.getElementById(id)
 const url=name=>new URL(name,import.meta.url).href
-let loaded,controller
+let loaded,controller,activeFile
 async function start(signal){
   const {Wllama}=await import('./wllama-2.4.js')
   const m=new Wllama({'single-thread/wllama.wasm':url('wllama-2.4.wasm')})
-  const response=await fetch(url('dpp-2505e7bc.gguf'),{signal,cache:'force-cache'})
-  if(!response.ok)throw Error('Не удалось скачать модель')
-  const reader=response.body.getReader(), chunks=[]
-  let total=0
-  while(true){
-    const {value,done}=await reader.read()
-    if(done)break
-    chunks.push(value)
-    total+=value.length
-    $('progress').textContent='Загрузка модели · '+Math.floor(total/1e6)+' / 183 МБ'
+  const file=$('gguf').files[0]
+  if(file&&(!file.name.toLowerCase().endsWith('.gguf')||file.size>1000000000))throw Error('Выберите GGUF до 1 ГБ')
+  const weights=file||await (await import('./preload.mjs')).ready()
+  signal.throwIfAborted()
+  $('progress').textContent='Запускаем модель в WebAssembly…'
+  try{
+    await m.loadModel([weights],{n_ctx:512,n_threads:1})
+  }catch(e){
+    await m.exit().catch(()=>{})
+    throw Error('Не удалось открыть модель. Проверьте совместимость GGUF и доступную память.')
   }
-  if(total!==182821568)throw Error('Неполная загрузка модели')
-  $('progress').textContent='Запускаем dpp-gpt в WebAssembly…'
-  await m.loadModel([new Blob(chunks)],{n_ctx:512,n_threads:1})
+  activeFile=file
   return m
 }
 export async function analyze(text,label){
@@ -52,16 +50,21 @@ export async function analyze(text,label){
   controller=new AbortController()
   const signal=controller.signal
   $('evaluate').disabled=$('analyzePage').disabled=true
+  $('gguf').disabled=$('resetModel').disabled=true
   stop.hidden=false
   stop.onclick=()=>controller.abort()
   output.textContent='Подготовка модели…'
   try{
     if(!text.trim())throw Error('Введите фразу для оценки')
     if([...text].length>4096)throw Error('Введите не более 4096 знаков')
+    if(loaded&&activeFile!==$('gguf').files[0]){
+      await loaded.exit()
+      loaded=null
+    }
     const m=loaded??=await start(signal)
     const format=value=>value.toLocaleString('ru',{maximumFractionDigits:2})
     const parts=label?[text]:[text,text.split(/(\s+)/).map((w,i,a)=>i%2?w:a[a.length-i-1]).join('')]
-    const result=[]
+    const result=[activeFile?.name||'dpp-gpt V2.25 Base']
     for(const [i,t] of parts.entries()){
       const name=label||(i?'Слова в обратном порядке':'Ваша фраза')
       const {bits,count}=await measure(m,t,(pc,n,b)=>{
@@ -71,5 +74,5 @@ export async function analyze(text,label){
     }
     output.textContent=result.join('\n')
   }catch(e){output.textContent=signal.aborted?'Оценка остановлена':e.message}
-  finally{controller=null;stop.hidden=true;$('evaluate').disabled=$('analyzePage').disabled=false}
+  finally{$('gguf').disabled=$('resetModel').disabled=false;controller=null;stop.hidden=true;$('evaluate').disabled=$('analyzePage').disabled=false}
 }

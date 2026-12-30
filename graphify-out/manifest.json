@@ -6,9 +6,9 @@
     "semantic_hash": "95347da46fdad9e1f2e2ba92e54e69f0"
   },
   "experiments/backend_app.py": {
-    "mtime": 1798613623.4801674,
-    "seen": 1798614380.5381777,
-    "ast_hash": "77afb587f80e1d50c4281c9e56a8494c",
+    "mtime": 1798620238.728439,
+    "seen": 1798620849.96242,
+    "ast_hash": "ec88d73545fbcef031cbd2ab072cc63f",
     "semantic_hash": ""
   },
   "experiments/build_dataset_sample.py": {
@@ -741,9 +741,9 @@
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1798619470.794336,
-    "seen": 1798619598.1549578,
-    "ast_hash": "4960fe3cd161e2991a6af84c095dbac9",
+    "mtime": 1798620384.3855214,
+    "seen": 1798620849.9712992,
+    "ast_hash": "ad1a37818721a09503d2bf9555741b10",
     "semantic_hash": ""
   },
   "site/leaderboard.html": {
@@ -927,9 +927,9 @@
     "semantic_hash": ""
   },
   "requirements.txt": {
-    "mtime": 1798613623.813175,
-    "seen": 1798614380.5384958,
-    "ast_hash": "35af09ac888729194dcd43eab5ea5156",
+    "mtime": 1798620238.729439,
+    "seen": 1798620849.9708645,
+    "ast_hash": "24d36e29c115fc3200d8bc7a3015eb1e",
     "semantic_hash": ""
   },
   "experiments/generative_coupling.py": {
@@ -1395,15 +1395,15 @@
     "semantic_hash": ""
   },
   "scripts/check-edition.py": {
-    "mtime": 1798619563.9362671,
-    "seen": 1798619598.150304,
-    "ast_hash": "21abf69acf1cf6ddffc8373dc1d7ab0c",
+    "mtime": 1798620703.021278,
+    "seen": 1798620849.9670584,
+    "ast_hash": "c94f9f28447d5a36b4d8138d62c6156f",
     "semantic_hash": ""
   },
   "scripts/publish-edition.sh": {
-    "mtime": 1798619358.7840276,
-    "seen": 1798619598.1504154,
-    "ast_hash": "4079de70e97d991273458f3572cdd8ce",
+    "mtime": 1798620703.029278,
+    "seen": 1798620849.9672346,
+    "ast_hash": "7be98c19e6608118370ddd868b45540f",
     "semantic_hash": ""
   },
   "scripts/test-wasm.mjs": {
@@ -1437,9 +1437,9 @@
     "semantic_hash": ""
   },
   "docs/wasm.md": {
-    "mtime": 1798619450.504917,
-    "seen": 1798619598.1523473,
-    "ast_hash": "6f518a726e3aee66f55cb80189f4cdb1",
+    "mtime": 1798620742.0471063,
+    "seen": 1798620849.9686885,
+    "ast_hash": "cf5b7e3ab28201f2a940627a646a9f79",
     "semantic_hash": ""
   },
   "site/algorithm.html": {
@@ -1503,9 +1503,9 @@
     "semantic_hash": ""
   },
   "scripts/check-neural.py": {
-    "mtime": 1798619328.8564138,
-    "seen": 1798619598.1503055,
-    "ast_hash": "f74090687685347583a7ff85c1576407",
+    "mtime": 1798620770.7047274,
+    "seen": 1798620849.9670603,
+    "ast_hash": "91d2e4785732aa18b23e05109d807fa8",
     "semantic_hash": ""
   },
   "scripts/fetch-dpp.sh": {
@@ -1527,9 +1527,9 @@
     "semantic_hash": ""
   },
   "site/assets/hall2.mjs": {
-    "mtime": 1798619328.8514137,
-    "seen": 1798619598.1509855,
-    "ast_hash": "cf31abb2a7966a9631cc0c415a6b7efd",
+    "mtime": 1798620770.6977272,
+    "seen": 1798620849.967674,
+    "ast_hash": "a6c4eeb2ee6e83e7f7370ad8ddefd497",
     "semantic_hash": ""
   },
   "site/assets/neural-order.json": {
@@ -1539,15 +1539,15 @@
     "semantic_hash": ""
   },
   "site/assets/neural.mjs": {
-    "mtime": 1798619178.126345,
-    "seen": 1798619598.1511528,
-    "ast_hash": "91a67e3aa1fe588f9f318c65b52f9e14",
+    "mtime": 1798620384.3845215,
+    "seen": 1798620849.9678206,
+    "ast_hash": "8cf1c442ef1b6c7e471bcdfd1a1c2138",
     "semantic_hash": ""
   },
   "site/assets/order2.mjs": {
-    "mtime": 1798619214.626084,
-    "seen": 1798619598.1511946,
-    "ast_hash": "2ea33b7998055f61e0f4acfdc7c65e3f",
+    "mtime": 1798620384.3845215,
+    "seen": 1798620849.9678595,
+    "ast_hash": "da90d772d5a46b8d5b730f66f874f969",
     "semantic_hash": ""
   },
   "site/assets/wllama-2.4.js": {
@@ -1578,6 +1578,48 @@
     "mtime": 1798618702.2579923,
     "seen": 1798619598.155131,
     "ast_hash": "8e3d60fa03f73e261d64b484ed456600",
+    "semantic_hash": ""
+  },
+  "experiments/reader_pool.py": {
+    "mtime": 1798620267.2520423,
+    "seen": 1798620849.9641933,
+    "ast_hash": "8bc91710f52ab00d9fd072fe6c22d353",
+    "semantic_hash": ""
+  },
+  "scripts/check-background.py": {
+    "mtime": 1798620426.9674234,
+    "seen": 1798620849.9670558,
+    "ast_hash": "bdb33d15c08c4affbf297c50e9b2dfcc",
+    "semantic_hash": ""
+  },
+  "scripts/check-pool.py": {
+    "mtime": 1798620206.6377606,
+    "seen": 1798620849.9670615,
+    "ast_hash": "8232aba87c165bdf7c74b6b855d3c39a",
+    "semantic_hash": ""
+  },
+  "scripts/publish-reader.sh": {
+    "mtime": 1798620561.535276,
+    "seen": 1798620849.967236,
+    "ast_hash": "876b0351b928992f708e416e1a4134e0",
+    "semantic_hash": ""
+  },
+  "scripts/seed-pool.mjs": {
+    "mtime": 1798620267.2600424,
+    "seen": 1798620849.967238,
+    "ast_hash": "f4d5634612cc3432e1f2107986077ab6",
+    "semantic_hash": ""
+  },
+  "site/assets/pool.mjs": {
+    "mtime": 1798620384.355521,
+    "seen": 1798620849.967861,
+    "ast_hash": "3fb2dd3d1f644d5f8ae8a6883415e309",
+    "semantic_hash": ""
+  },
+  "site/assets/preload.mjs": {
+    "mtime": 1798620384.3495207,
+    "seen": 1798620849.9678626,
+    "ast_hash": "f800a39765a3e0c4232d80e7dab74cc7",
     "semantic_hash": ""
   }
 }

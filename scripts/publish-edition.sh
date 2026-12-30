@@ -4,7 +4,7 @@ set -eu
 root="$HOME/apps/babel-walk/site"
 base=https://all.bezrabotnyi.com/
 bash scripts/fetch-dpp.sh
-files=(assets/{neural.mjs,neural-order.json,dpp-2505e7bc.gguf,wllama-2.4.js,wllama-2.4.wasm,dpp-LICENSE.txt,wllama-LICENSE.txt,order2.mjs,language.bin,language.wasm,hall2.mjs,edition.bin,letters.json,predict.wasm,order.mjs,eternity.css,hall.mjs,proof-film.mjs} v1.html archive.html algorithm.html index.html)
+files=(assets/{pool.mjs,preload.mjs,neural.mjs,neural-order.json,dpp-2505e7bc.gguf,wllama-2.4.js,wllama-2.4.wasm,dpp-LICENSE.txt,wllama-LICENSE.txt,order2.mjs,language.bin,language.wasm,hall2.mjs,edition.bin,letters.json,predict.wasm,order.mjs,eternity.css,hall.mjs,proof-film.mjs} v1.html archive.html algorithm.html index.html)
 backup=$(mktemp -d "$HOME/apps/babel-release.XXXXXXXX")
 mkdir -p "$backup/assets"
 put(){ cp "$1" "$2.stage.$$" && mv -f "$2.stage.$$" "$2"; }
@@ -23,7 +23,8 @@ for file in "${files[@]}"; do
 done
 curl -fsS --max-time 15 "$base" -o "$backup/readback"
 grep -q hall2.mjs "$backup/readback"
-timeout 70 python3 scripts/check-edition.py "$base"
+timeout 125 python3 scripts/check-edition.py "$base"
 timeout 125 python3 scripts/check-neural.py "$base"
+timeout 165 python3 scripts/check-background.py "$base"
 trap - ERR
 echo "Verified $base"

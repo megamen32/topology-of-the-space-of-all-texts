@@ -115,3 +115,6 @@ h3{font:30px Babel;margin:36px 0 12px}
 #neuralText{border:1px solid var(--hair);padding:16px}
 #neural .row{margin:16px 0}
 #progress{color:var(--gold)}
+#weights{font:13px system-ui;color:#c9b797;margin-bottom:12px}
+#extra{padding-bottom:18px}
+#gguf{max-width:100%;margin:0 16px 0 0;accent-color:var(--gold)}

@@ -1,3 +1,5 @@
+import {publicPage,warm} from './pool.mjs'
+import './preload.mjs'
 import {engine,limit} from './order2.mjs'
 const $=id=>document.getElementById(id)
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -36,7 +38,7 @@ function randomRank(){
   return BigInt('0x'+Array.from(data,x=>x.toString(16).padStart(2,'0')).join(''))
 }
 function run(book){
-  let current,byText=true,sample=false
+  let shared=false,current,byText=true,sample=false
   const noise=Array.from(crypto.getRandomValues(new Uint8Array(480)),x=>book.alphabet[x]).join(''), first=book.open(0n).text
   $('noise').textContent=noise.slice(0,480)
   $('switch').onclick=()=>{
@@ -56,7 +58,14 @@ function run(book){
     requestAnimationFrame(frame)
   }
   $('letters').textContent='Алфавит · пробел и перенос строки показаны как ␣ и ↵\n'+book.alphabet.join('').replace(' ','␣').replace('\n','↵')
+  function browse(rank){
+    const result=publicPage(book,rank)
+    display(rank,result.cached?'Открыто из общего кеша · Вавилон II':'',result)
+    shared=true
+    warm(rank)
+  }
   function display(rank,message='',result=book.open(rank)){
+    shared=false
     if(current!==undefined && location.hash.startsWith('#v2-') && location.hash!=='#v2-'+rank)history.replaceState(null,'','#library')
     $('depth').value=result.k
     $('amount').textContent='Штраф · '+result.k
@@ -98,7 +107,7 @@ function run(book){
         const found=book.find(input.value)
         if(display(found.rank).text!==found.text)throw Error('Номер не прошёл обратную проверку')
         status.textContent='Нашли и восстановили по номеру · совпали все 4096 знаков с учётом пробелов.'
-      }else display(parse(input.value.trim()))
+      }else browse(parse(input.value.trim()))
     }catch(error){status.textContent=error.message}
   }
   function changeLayer(k){
@@ -129,10 +138,10 @@ function run(book){
   }
   $('compare').onclick=compare
   $('counter').onclick=()=>{$('phrase').value='снег';compare()}
-  $('prev').onclick=()=>display(current-1n)
-  $('next').onclick=()=>display(current+1n)
+  $('prev').onclick=()=>(shared?browse:display)(current-1n)
+  $('next').onclick=()=>(shared?browse:display)(current+1n)
   $('random').onclick=()=>display(randomRank())
-  $('early').onclick=()=>display(BigInt(Math.floor(Math.random()*100)))
+  $('early').onclick=()=>browse(BigInt(Math.floor(Math.random()*100)))
   async function copy(value){
     try{await navigator.clipboard.writeText(value);status.textContent='Скопировано в буфер обмена'}
     catch{window.prompt('Скопируйте вручную',value)}
@@ -151,7 +160,7 @@ function run(book){
       const button=document.createElement('button')
       button.textContent='№ '+i+'  ·  '+book.open(BigInt(i)).text.slice(0,62)+'…'
       button.onclick=()=>{
-        display(BigInt(i))
+        browse(BigInt(i))
         document.querySelector('article').scrollIntoView()
       }
       $('openings').append(button)
@@ -165,7 +174,7 @@ function run(book){
     try{display(parse(location.hash.slice(4)))}catch(e){status.textContent=e.message}
     $('library').scrollIntoView({behavior:'instant'})
   }
-  if(!location.hash.startsWith('#v2-'))display(0n)
+  if(!location.hash.startsWith('#v2-'))browse(0n)
   linked()
   addEventListener('hashchange',linked)
 }
@@ -174,9 +183,14 @@ Promise.all(['language.wasm','language.bin','letters.json','neural-order.json'].
   .then(files=>engine(...files)).then(run).catch(e=>status.textContent=e.message)
 async function evaluate(page){
   $('progress').textContent='Подготовка расчёта…'
-  const {analyze}=await import('./neural.mjs')
-  const text=page?$('paper').textContent:$('neuralText').value
-  await analyze(text,page?$('number').textContent:'')
+  $('evaluate').disabled=$('analyzePage').disabled=true
+  try{
+    const {analyze}=await import('./neural.mjs')
+    const text=page?$('paper').textContent:$('neuralText').value
+    await analyze(text,page?$('number').textContent:'')
+  }catch(e){$('progress').textContent=e.message}
+  finally{$('evaluate').disabled=$('analyzePage').disabled=false}
 }
 $('evaluate').onclick=()=>evaluate(false)
 $('analyzePage').onclick=()=>evaluate(true)
+$('resetModel').onclick=()=>{$('gguf').value='';$('progress').textContent='Выбрана dpp-gpt'}

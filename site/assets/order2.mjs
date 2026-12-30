@@ -91,5 +91,10 @@ export async function engine(binary,data,alphabet,order=null){
     for(let i=0;i<k;i++)bits[(i*8192+83)%width]=1
     return read(rank())
   }
-  return {open,find,score,layer,alphabet}
+  function cached(rank,bytes){
+    const {k}=binomial(width,0,rank>>7n)
+    return {text:Array.from(bytes,i=>alphabet[i]).join(''),rank,k,neural:order[Number(rank)]?.bits,cached:true}
+  }
+  const encodePage=text=>Uint8Array.from([...text],c=>indices.get(c))
+  return {open,find,score,layer,alphabet,cached,encodePage}
 }

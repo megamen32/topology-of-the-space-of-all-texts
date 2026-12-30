@@ -75,6 +75,7 @@ window.addEventListener('load', () => {
 <section id="library">
 <small>03 &nbsp; / &nbsp; Читальный зал</small>
 <h2>Откройте <em>свою страницу</em></h2>
+<div id="weights">dpp-gpt · подготовка</div>
 <div class="tabs"><button id="byText" aria-pressed="true">По тексту</button><button id="byRank" aria-pressed="false">По номеру</button></div>
 <form><textarea aria-label="Текст или номер" rows="3" placeholder="Напишите фразу, которую ещё никто не произносил…"></textarea>
 <div class="row"><span id="hint"></span><button class="primary" id="go">Найти страницу →</button></div></form>
@@ -97,12 +98,15 @@ window.addEventListener('load', () => {
 <div id="outcome" aria-live="polite"></div></details>
 <details id="hundred"><summary>Все первые 100 страниц · открыть по первой строке</summary><div id="openings"></div></details>
 <details id="neural"><summary>Опыт · как нейросеть читает вашу фразу</summary>
-<p>Полная <a class="link" href="https://huggingface.co/dikiyplayerpig/dpp-gpt-V2.25-base-260m">dpp-gpt V2.25 Base ↗</a> загружается по кнопке. Около 186 МБ вместе с движком. Текст остаётся в браузере.</p>
+<p>Полная <a class="link" href="https://huggingface.co/dikiyplayerpig/dpp-gpt-V2.25-base-260m">dpp-gpt V2.25 Base ↗</a> загружается в фоне. Около 186 МБ вместе с движком. Текст остаётся в браузере.</p>
+<details id="extra"><summary>Дополнительно · своя модель до 1 ГБ</summary>
+<p>Для сравнения можно <a class="link" href="https://huggingface.co/mradermacher/Llama-3.2-1B-CPT-Russian-GGUF/resolve/1d4ce406d8a148237469519f8f9d2823d49ace35/Llama-3.2-1B-CPT-Russian.Q4_K_M.gguf">скачать Llama 3.2 1B CPT Russian · 808 МБ ↗</a> и выбрать файл здесь. Поддерживаются совместимые GGUF. Расчёт идёт локально, номера страниц сохраняются. Сравнивайте порядок фраз внутри одной модели.</p>
+<input id="gguf" type="file" accept=".gguf" aria-label="Файл модели GGUF"><button id="resetModel">Вернуть dpp-gpt</button></details>
 <textarea id="neuralText" rows="2" aria-label="Текст для нейросети">Над городом уже светало, когда я подошёл к окну.</textarea>
 <div class="row"><button id="evaluate" class="primary">Сравнить порядок слов</button><button id="analyzePage">Оценить открытую страницу</button><button hidden id="stop">Остановить</button></div>
 <div id="progress" role="status"></div>
 <p>На каждом шаге модель оценивает вероятность фактического токена. Чем меньше бит на одинаковый объём текста, тем легче его предсказать. Перед каждым абзацем контекст обнуляется. Полная страница может занять несколько минут.</p></details>
-<p>Вавилон II · WASM. В начале лежат сборники миниатюр. Начала и порядок фрагментов меняются, отдельные абзацы могут повторяться. Читалка использует компактную модель продолжений по русской прозе и прогнозам dpp-gpt. В первом ряду порядок уточняет сама нейросеть. Поиск работает на вашем устройстве.</p>
+<p>Вавилон II · WASM. В начале лежат сборники миниатюр. Начала и порядок фрагментов меняются, отдельные абзацы могут повторяться. Читалка использует компактную модель продолжений по русской прозе и прогнозам dpp-gpt. В первом ряду порядок уточняет сама нейросеть. Первые страницы приходят из общего кеша. При переходе по небольшому номеру браузер может пополнить его. Введённый в поиск текст остаётся на устройстве.</p>
 </section>
 </main>
 <footer><a href="algorithm.html">Математика</a><a href="v1.html#library">Вавилон I</a><a href="search.html">Номера Qwen</a><a href="archive.html">Архив опытов</a><a href="https://github.com/megamen32/topology-of-the-space-of-all-texts">Исходный код ↗</a></footer>
