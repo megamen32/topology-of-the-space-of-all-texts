@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как упорядочить вечность · Вавилон</title><link rel="stylesheet" href="assets/eternity.css"><link rel="stylesheet" href="assets/examples.css"></head><body>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Как упорядочить вечность · Вавилон</title><link rel="stylesheet" href="assets/eternity.css"><link rel="stylesheet" href="assets/examples.css"><link rel="stylesheet" href="assets/cosmos.css"></head><body>
 <header><a class="brand" href="./"><svg width="37" height="42" viewBox="0 0 40 44" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 32V20Q2 7 20 2Q38 7 38 20V32L20 42Z M7 32V20Q7 11 20 6Q33 11 33 20V32L20 38Z M12 30V20Q12 14 20 11Q28 14 28 20V30L20 34Z M20 34V18M16 23L20 18L24 23"/></svg>Вавилон</a><nav><a href="./#library">Читать</a><a href="./#menu">☰ Меню</a><a class="wide" href="archive.html">Архив</a></nav></header>
 <main class="proof">
 <section id="letter">
@@ -47,27 +47,94 @@
 </section>
 <section id="scale">
 <small>04 &nbsp; / &nbsp; Размер библиотеки</small>
-<h2>А если перебирать <em>по одной?</em></h2>
-<div class="stage">
-<div id="sky" aria-hidden="true"></div>
-<div class="equation">256<sup id="power">1</sup> ≈ <span id="mantissa"></span> × 10<sup id="exponent"></sup></div>
-<div id="caption"></div>
-<input type="range" min="1" max="4096" value="1" aria-label="Длина страницы">
-<div class="row"><button id="play">Пауза</button><button data-n="34">34 знака</button><button data-n="4096">Вся страница</button></div>
+<h2>Хватит ли <em>атомов?</em></h2>
+<p>Представьте, что на каждом атоме наблюдаемой Вселенной можно записать один текст.</p>
+<div class="stage" id="cosmos">
+<div class="pair">
+<div id="atoms">
+<div class="orbit" aria-hidden="true"><canvas class="sphere"></canvas><div class="inset"><canvas></canvas><span>Под лупой</span></div></div>
+<div class="kind">Атомы Вселенной</div>
+<div class="quantity">≈ 10<sup>80</sup></div>
 </div>
+<div id="texts">
+<div class="orbit" aria-hidden="true"><canvas class="sphere"></canvas><div class="inset"><canvas></canvas><span>Под лупой</span></div></div>
+<div class="kind">Тексты · <span id="power"></span> <span id="unit"></span></div>
+<div class="quantity">≈ <span id="mantissa"></span> × 10<sup id="exponent"></sup></div>
+</div>
+</div>
+<div id="caption"></div>
+<input type="range" id="length" min="1" max="4096" value="32" aria-label="Длина текста" aria-describedby="caption">
+<div class="row"><button id="play">Пауза</button><button data-n="33">33 знака</button><button data-n="34">34 знака</button><button data-n="4096">Вся страница</button></div>
+</div>
+<a class="link" href="#clock">Сколько займёт перебор всей библиотеки? ↓</a>
+<details><summary>Что показывают шары?</summary>
+<p>Объём синего шара соответствует числу атомов, золотого — числу разных текстов. В каждом положении ползунка большой шар занимает всё отведённое место. Когда меньший шар становится меньше пикселя по диаметру, крестик отмечает его место, а в лупе видна увеличенная копия.</p>
+<p>У каждого знака 256 вариантов. Один дополнительный знак увеличивает число текстов в 256 раз, а диаметр шара — примерно в 6,35 раза при том же масштабе. Для 33 знаков получаем 256³³ ≈ 2,96 × 10⁷⁹ текстов. Для 34 — уже 7,59 × 10⁸¹.</p>
+<p>На целой странице 4096 знаков. Всего 256⁴⁰⁹⁶ ≈ 1,42 × 10⁹⁸⁶⁴ страниц.</p></details>
 <details><summary>Развернуть все 9865 цифр числа 256⁴⁰⁹⁶</summary><code id="digits"></code></details>
 
-<h3>Миллион страниц в секунду</h3>
-<div class="timeline">
-<div>Возраст Вселенной · 1,38 × 10<sup>10</sup> лет<i style="--w:.102%"></i></div>
-<div>Испарение крупных чёрных дыр · порядка 10<sup>100</sup> лет<i style="--w:1.015%"></i></div>
-<div>Один проход по всей библиотеке · 4,49 × 10<sup>9850</sup> лет<i style="--w:100%"></i></div>
+</section>
+<section id="clock">
+<small>05 &nbsp; / &nbsp; Время</small>
+<h2>Сколько займёт <em>перебор?</em></h2>
+<p>Пройдём все страницы по 4096 знаков. Пусть на проверку целой страницы уходит всего одна операция.</p>
+<div class="lab">
+<div class="readouts">
+<div><label for="speed">Операций в секунду</label><output id="rate"></output></div>
+<div><span>Время на всю библиотеку</span><output id="duration"></output></div>
 </div>
-<details><summary>Как читать шкалу времени?</summary>
-<p>Длина полосы пропорциональна логарифму числа лет. Для одного прохода делим 256⁴⁰⁹⁶ на миллион и на 31 557 600 секунд в году. Оценка для чёрных дыр взята из <a class="link" href="https://arxiv.org/abs/astro-ph/9701131">сценария далёкого будущего ↗</a>. Точная дата тепловой смерти неизвестна.</p></details>
+<input id="speed" class="ops" type="range" min="0" max="100" step="any" value="6" aria-label="Операций в секунду">
+<div class="ruler" aria-hidden="true"><span>1</span><span>10²⁴</span><span>10⁴⁸</span><span>10⁷²</span><span>256⁴⁰⁹⁶</span></div>
+<div class="speedButtons"><button id="million">Миллион в секунду</button><button id="finish">Успеть за возраст Вселенной</button></div>
+<h3>На сколько знаков хватит времени?</h3>
+<div id="deadlines" role="group" aria-label="Сколько времени есть">
+<button data-time="second">Секунда</button><button data-time="year">Год</button><button data-time="age">Возраст Вселенной</button><button data-time="holes">10<sup>100</sup> лет</button>
+</div>
+<div class="reach"><strong id="budget"></strong><span id="capacity"></span></div>
+<canvas id="squares" aria-hidden="true"></canvas>
+<div class="legendTime"><span>Одна точка — один знак</span><span id="horizon"></span></div>
+<p class="warning" id="causality" hidden></p>
+<a class="link" href="#machine">Какого размера нужен компьютер? ↓</a>
+</div>
+<details><summary>Как считаются время и длина?</summary>
+<p>Для полного перебора делим 256⁴⁰⁹⁶ на скорость. На шкале скорости каждый шаг до отметки 10⁷² умножает скорость на десять. Дальше растёт уже сам показатель степени. Стрелки на клавиатуре меняют скорость в десять раз.</p>
+<p>За t секунд при скорости f можно проверить f × t текстов. Зажигаем столько точек, для скольких знаков успели бы проверить <em>все</em> варианты. При миллионе операций в секунду за 13,8 млрд лет хватит времени на 256⁹ вариантов, а на 256¹⁰ уже нет.</p>
+<p>10¹⁰⁰ лет — ориентир из <a class="link" href="https://arxiv.org/abs/astro-ph/9701131">сценария испарения крупных чёрных дыр ↗</a>. Точная дата тепловой смерти неизвестна. Расчёт относится к полному перебору. Чтобы открыть страницу по номеру, Вавилон пропускает целые ряды.</p></details>
+</section>
+<section id="machine">
+<small>06 &nbsp; / &nbsp; Пределы вычислений</small>
+<h2>Какого размера <em>компьютер?</em></h2>
+<p>Выберите диаметр компьютера. Представим шар при 27 °C. Он стирает один бит за операцию и отдаёт всё тепло в космос.</p>
+<div class="lab">
+<div id="benchmarks" role="group" aria-label="Диаметр компьютера"></div>
+<div id="sizeTrack" aria-hidden="true"><i></i></div>
+<div class="readouts">
+<div><span>Диаметр ≥</span><output id="diameter"></output></div>
+<div><span>Объём ≥</span><output id="volume"></output></div>
+</div>
+<p id="sizeNote"></p>
+<div class="readouts smaller">
+<div><span>Операций в секунду</span><output id="machineRate"></output></div>
+<div><span>Время на всю библиотеку</span><output id="machineTime"></output></div>
+</div>
+<input class="ops" id="machineSpeed" type="range" min="0" max="100" step="any" value="6" aria-label="Скорость компьютера в операциях в секунду">
+<div class="speedButtons"><button id="resetMachine">Миллион в секунду</button><button id="ageMachine">Успеть за возраст Вселенной</button></div>
+</div>
+<p class="caveat">Размеры показывают нижнюю границу при выбранных допущениях. Место для схем и памяти не учтено. На масштабе атома и за пределами наблюдаемой Вселенной это лишь экстраполяция формул.</p>
+<details id="physics"><summary>Пять физических ограничений</summary>
+<ol>
+<li><strong>Скорость квантовых переходов</strong><output id="energy"></output>По пределу Марголуса — Левитина для f различимых переходов в секунду нужна энергия над основным состоянием E ≥ hf/4. Считаем один переход одной операцией и допускаем параллельную работу.</li>
+<li><strong>Гравитация</strong><output id="gravity"></output>Изолированный сферический компьютер без вращения должен быть больше своего горизонта событий. Для энергии E диаметр D &gt; 4GE/c⁴. Подставляем минимальную энергию из первого шага.</li>
+<li><strong>Стирание информации</strong><output id="thermalPower"></output>По принципу Ландауэра при стирании одного случайного бита за шаг выделяется мощность P ≥ f k<sub>Б</sub>T ln 2. Здесь T = 300 К. Для обратимых вычислений без стирания это допущение снимается.</li>
+<li><strong>Отвод тепла</strong><output id="heat"></output>Поверхность излучает как абсолютно чёрное тело в холодный вакуум. По закону Стефана — Больцмана P ≤ πD²σT⁴. Из двух границ диаметра берём большую. Объём равен πD³/6.</li>
+<li><strong>Скорость света</strong><output id="transit"></output>Сигнал от края должен дойти до центра хотя бы один раз. Если D/(2c) больше времени на перебор, результат со всей машины собрать не получится. Оценка игнорирует расширение Вселенной и искривление пространства.</li>
+</ol>
+<p><a class="link" href="https://arxiv.org/abs/quant-ph/9908043">Сет Ллойд. Физические пределы вычислений ↗</a></p>
+<p>У объектов сравниваем поперечник. Для города берём 20 км, для галактики — 100 тысяч световых лет. Значки условные. Каждая отметка задаёт диаметр шара, а не объём вещества в самом объекте.</p>
+</details>
 </section>
 <section>
-<small>05 &nbsp; / &nbsp; Проверка</small>
+<small>07 &nbsp; / &nbsp; Проверка</small>
 <h2>Что будет, если <em>перемешать слова?</em></h2>
 <p>Взяли 100 отрывков по 4096 знаков. Во всех ста парах исходный текст оказался раньше. Вот сколько единиц в среднем получилось в коде страницы.</p>
 <div class="timeline">

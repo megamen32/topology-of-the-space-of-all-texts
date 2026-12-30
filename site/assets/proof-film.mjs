@@ -1,45 +1,9 @@
+import {lab} from './lab.mjs'
 import {loadEdition,pack,width} from './order2.mjs'
+import {cosmos} from './cosmos.mjs'
 const $=id=>document.getElementById(id)
-const slider=document.querySelector('input')
-const digits=String(1n<<32768n)
-$('digits').textContent=digits
-let timer
-function draw(n){
-  const exp=n*8*Math.log10(2)
-  slider.value=n
-  $('power').textContent=n
-  $('mantissa').textContent=(10**(exp-Math.floor(exp))).toFixed(2).replace('.',',')
-  $('exponent').textContent=Math.floor(exp)
-  $('caption').textContent=n<34?'Меньше, чем атомов в наблюдаемой Вселенной':n===34?'Примерно в 76 раз больше, чем атомов в наблюдаемой Вселенной':'Атомов в наблюдаемой Вселенной около 10⁸⁰'
-  $('sky').textContent=String(1n<<BigInt(8*n)).slice(0,2200)
-}
-function stop(){
-  clearInterval(timer);timer=null
-  $('play').textContent='▶ Продолжить'
-}
-function play(){
-  $('play').textContent='Пауза'
-  let n=+slider.value,wait=0
-  if(n===4096)n=1
-  timer=setInterval(()=>{
-    if(wait-->0)return
-    draw(n)
-    if(n===34)wait=25
-    if(n===4096){stop();$('play').textContent='↺ Повторить'}
-    n=Math.min(4096,n<34?n+1:Math.ceil(n*1.065))
-  },65)
-}
-$('play').onclick=()=>timer?stop():play()
-slider.oninput=()=>{stop();draw(+slider.value)}
-for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{stop();draw(+b.dataset.n)}
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){stop();draw(4096)}
-else{
-  draw(34)
-  const watch=new IntersectionObserver(entries=>{
-    if(entries.some(entry=>entry.isIntersecting)){watch.disconnect();slider.value=1;play()}
-  })
-  watch.observe(slider)
-}
+cosmos()
+lab()
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting)entry.target.classList.add('show')
 })

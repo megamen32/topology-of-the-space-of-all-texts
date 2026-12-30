@@ -1401,9 +1401,9 @@
     "semantic_hash": ""
   },
   "scripts/publish-edition.sh": {
-    "mtime": 1798666981.3955498,
-    "seen": 1798667499.0635388,
-    "ast_hash": "97d7f86be964ecb7c3110682aa490f7f",
+    "mtime": 1798671274.926292,
+    "seen": 1798671687.803469,
+    "ast_hash": "805057b3ab204cba5c024f5614dd6320",
     "semantic_hash": ""
   },
   "scripts/test-wasm.mjs": {
@@ -1431,21 +1431,21 @@
     "semantic_hash": ""
   },
   "site/assets/proof-film.mjs": {
-    "mtime": 1798665703.518419,
-    "seen": 1798665871.338142,
-    "ast_hash": "d5f9a890a5d4fd602ade04616fb995b5",
+    "mtime": 1798671570.6087015,
+    "seen": 1798671687.8045135,
+    "ast_hash": "eab26fecbdf4960de30668592a354fbe",
     "semantic_hash": ""
   },
   "docs/wasm.md": {
-    "mtime": 1798667493.0690713,
-    "seen": 1798667499.065394,
-    "ast_hash": "82a680f0cd968c8fd023999a69d98d3f",
+    "mtime": 1798671683.0911567,
+    "seen": 1798671687.8053777,
+    "ast_hash": "0771b9ec5ce2fce1146dc25b3f7391a0",
     "semantic_hash": ""
   },
   "site/algorithm.html": {
-    "mtime": 1798665703.517419,
-    "seen": 1798665871.3431807,
-    "ast_hash": "71fcf2a4fb544e933ff833a9b28843e0",
+    "mtime": 1798671570.6077015,
+    "seen": 1798671687.8076131,
+    "ast_hash": "ea69e12bfc60ad043a0e32a90ea5c567",
     "semantic_hash": ""
   },
   "site/archive.html": {
@@ -1716,6 +1716,54 @@
     "mtime": 1798667493.0670712,
     "seen": 1798667499.069176,
     "ast_hash": "3247a941f4f2a1fa7dac4b14226cc319",
+    "semantic_hash": ""
+  },
+  "scripts/check-limits.mjs": {
+    "mtime": 1798671094.776433,
+    "seen": 1798671687.8031363,
+    "ast_hash": "41fe40a9cd8aa055ff4c4c0ccda4e3c2",
+    "semantic_hash": ""
+  },
+  "scripts/check-scale.py": {
+    "mtime": 1798671456.5242198,
+    "seen": 1798671687.803239,
+    "ast_hash": "533d125a327fec53e392a3a076bd22db",
+    "semantic_hash": ""
+  },
+  "site/assets/cosmos.mjs": {
+    "mtime": 1798670889.4991024,
+    "seen": 1798671687.8039227,
+    "ast_hash": "ee234892201bccdbd3eecb171663cce4",
+    "semantic_hash": ""
+  },
+  "site/assets/lab.mjs": {
+    "mtime": 1798671570.6077015,
+    "seen": 1798671687.8041105,
+    "ast_hash": "90cc600237672bdaef65c71b0a66eecc",
+    "semantic_hash": ""
+  },
+  "site/assets/limits.mjs": {
+    "mtime": 1798671122.6690273,
+    "seen": 1798671687.8042567,
+    "ast_hash": "4aa55d32ce9023111c6ff4cca305c294",
+    "semantic_hash": ""
+  },
+  "site/assets/objects.mjs": {
+    "mtime": 1798671274.9142916,
+    "seen": 1798671687.8043308,
+    "ast_hash": "b2b111244539b82375867f69f768dfd6",
+    "semantic_hash": ""
+  },
+  "docs/screenshots/cosmos.gif": {
+    "mtime": 1798671668.7068424,
+    "seen": 1798671687.808269,
+    "ast_hash": "83400a474c1277d7039c19cb66ece99b",
+    "semantic_hash": ""
+  },
+  "docs/screenshots/galaxy.jpg": {
+    "mtime": 1798671668.14083,
+    "seen": 1798671687.808271,
+    "ast_hash": "548fed9cedf558521c1b62d94e017528",
     "semantic_hash": ""
   }
 }
