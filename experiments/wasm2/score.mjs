@@ -14,7 +14,7 @@ try{
   const m=new Wllama({'single-thread/wllama.wasm':new URL('assets/wllama-2.4.wasm',location).href})
   await m.loadModel([await (await fetch('assets/dpp-2505e7bc.gguf')).blob()],{n_ctx:512,n_threads:1})
   for(const [id,text] of work.entries()){
-    const {bits}=await measure(m,text)
+    const {bits}=await measure(m,text,undefined,undefined,'paragraph')
     await window.store(id,{text,costs:[bits]})
   }
  },work)

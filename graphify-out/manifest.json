@@ -741,9 +741,9 @@
     "semantic_hash": ""
   },
   "site/index.html": {
-    "mtime": 1798620384.3855214,
-    "seen": 1798620849.9712992,
-    "ast_hash": "ad1a37818721a09503d2bf9555741b10",
+    "mtime": 1798662565.603705,
+    "seen": 1798662717.707738,
+    "ast_hash": "4494ce503647ccc5c19875f17902c55a",
     "semantic_hash": ""
   },
   "site/leaderboard.html": {
@@ -1401,9 +1401,9 @@
     "semantic_hash": ""
   },
   "scripts/publish-edition.sh": {
-    "mtime": 1798620703.029278,
-    "seen": 1798620849.9672346,
-    "ast_hash": "7be98c19e6608118370ddd868b45540f",
+    "mtime": 1798662706.9257915,
+    "seen": 1798662717.7029986,
+    "ast_hash": "03c1167c0ca7866319d3215dace86f37",
     "semantic_hash": ""
   },
   "scripts/test-wasm.mjs": {
@@ -1437,15 +1437,15 @@
     "semantic_hash": ""
   },
   "docs/wasm.md": {
-    "mtime": 1798620742.0471063,
-    "seen": 1798620849.9686885,
-    "ast_hash": "cf5b7e3ab28201f2a940627a646a9f79",
+    "mtime": 1798662681.6132379,
+    "seen": 1798662717.7046638,
+    "ast_hash": "30d1e5cfddb5f9b28a1122c5dd7f6493",
     "semantic_hash": ""
   },
   "site/algorithm.html": {
-    "mtime": 1798619328.8504136,
-    "seen": 1798619598.154648,
-    "ast_hash": "55035247b59f51f10b1543ddf5d604b8",
+    "mtime": 1798662426.850688,
+    "seen": 1798662717.707359,
+    "ast_hash": "caa2d5e6cbf91bf9e908c9388aae8661",
     "semantic_hash": ""
   },
   "site/archive.html": {
@@ -1491,9 +1491,9 @@
     "semantic_hash": ""
   },
   "experiments/wasm2/score.mjs": {
-    "mtime": 1798619214.6000836,
-    "seen": 1798619598.1485922,
-    "ast_hash": "b4039836704210507df243db9c2e9be3",
+    "mtime": 1798662426.7536857,
+    "seen": 1798662717.7009985,
+    "ast_hash": "1c4ae558fae2e018b5c3e924b7f3306b",
     "semantic_hash": ""
   },
   "scripts/build-language.sh": {
@@ -1527,9 +1527,9 @@
     "semantic_hash": ""
   },
   "site/assets/hall2.mjs": {
-    "mtime": 1798620770.6977272,
-    "seen": 1798620849.967674,
-    "ast_hash": "a6c4eeb2ee6e83e7f7370ad8ddefd497",
+    "mtime": 1798662681.6122377,
+    "seen": 1798662717.7035165,
+    "ast_hash": "77a3bf6b3c62a2f897efd43c67dc7285",
     "semantic_hash": ""
   },
   "site/assets/neural-order.json": {
@@ -1539,9 +1539,9 @@
     "semantic_hash": ""
   },
   "site/assets/neural.mjs": {
-    "mtime": 1798620384.3845215,
-    "seen": 1798620849.9678206,
-    "ast_hash": "8cf1c442ef1b6c7e471bcdfd1a1c2138",
+    "mtime": 1798662681.6122377,
+    "seen": 1798662717.7036657,
+    "ast_hash": "3317ef3930ee5bb9027a422770733cb3",
     "semantic_hash": ""
   },
   "site/assets/order2.mjs": {
@@ -1620,6 +1620,30 @@
     "mtime": 1798620384.3495207,
     "seen": 1798620849.9678626,
     "ast_hash": "f800a39765a3e0c4232d80e7dab74cc7",
+    "semantic_hash": ""
+  },
+  "scripts/check-stories.mjs": {
+    "mtime": 1798662545.4232652,
+    "seen": 1798662717.7028294,
+    "ast_hash": "a7139da190ab09858cde9a0871b7de00",
+    "semantic_hash": ""
+  },
+  "scripts/check-stories.py": {
+    "mtime": 1798662706.9577923,
+    "seen": 1798662717.7028315,
+    "ast_hash": "5e2a9ce44dbc8d905ee421ae8e29cc7f",
+    "semantic_hash": ""
+  },
+  "site/assets/stories.mjs": {
+    "mtime": 1798662565.603705,
+    "seen": 1798662717.7040024,
+    "ast_hash": "b98f3c106551a98ebff77ce4c656b453",
+    "semantic_hash": ""
+  },
+  "site/assets/suggestions.mjs": {
+    "mtime": 1798662681.6122377,
+    "seen": 1798662717.7040422,
+    "ast_hash": "91ef19d90a57c18d4598053ad68a9946",
     "semantic_hash": ""
   }
 }

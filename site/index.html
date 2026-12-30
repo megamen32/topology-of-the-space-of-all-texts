@@ -78,8 +78,15 @@ window.addEventListener('load', () => {
 <div id="weights">dpp-gpt · подготовка</div>
 <div class="tabs"><button id="byText" aria-pressed="true">По тексту</button><button id="byRank" aria-pressed="false">По номеру</button></div>
 <form><textarea aria-label="Текст или номер" rows="3" placeholder="Напишите фразу, которую ещё никто не произносил…"></textarea>
-<div class="row"><span id="hint"></span><button class="primary" id="go">Найти страницу →</button></div></form>
+<div class="row"><span id="hint"></span><button class="primary" id="go">Найти как есть →</button></div></form>
 <p role="status">Загружаем локальную модель…</p>
+<div id="stories">
+<div class="row"><label><input id="automatic" type="checkbox" checked> Предлагать продолжения</label>
+<label>Контекст <select id="storyScope"><option value="page">Весь текст</option><option value="paragraph">Последний абзац</option></select></label>
+<button id="suggest" disabled>Предложить варианты ↗</button><button id="cancelStory" hidden>Остановить</button></div>
+<div id="storyStatus" role="status">Начните писать. После паузы модель предложит до трёх продолжений на вашем устройстве.</div>
+<div id="choices"></div><div id="draft"></div>
+</div>
 <div class="depth"><label for="depth">Неожиданность страницы</label><output id="amount"></output>
 <input id="depth" type="range" min="0" max="32761" value="0">
 <div class="row"><button data-k="0">Начало</button><button data-k="64">64</button><button data-k="2350">2350</button><button data-k="16380">16 380</button><button data-k="32761">Максимум</button></div>
@@ -102,10 +109,11 @@ window.addEventListener('load', () => {
 <details id="extra"><summary>Дополнительно · своя модель до 1 ГБ</summary>
 <p>Для сравнения можно <a class="link" href="https://huggingface.co/mradermacher/Llama-3.2-1B-CPT-Russian-GGUF/resolve/1d4ce406d8a148237469519f8f9d2823d49ace35/Llama-3.2-1B-CPT-Russian.Q4_K_M.gguf">скачать Llama 3.2 1B CPT Russian · 808 МБ ↗</a> и выбрать файл здесь. Поддерживаются совместимые GGUF. Расчёт идёт локально, номера страниц сохраняются. Сравнивайте порядок фраз внутри одной модели.</p>
 <input id="gguf" type="file" accept=".gguf" aria-label="Файл модели GGUF"><button id="resetModel">Вернуть dpp-gpt</button></details>
+<label class="row">Контекст оценки <select id="analysisScope"><option value="page">Вся страница</option><option value="paragraph">По абзацам</option></select></label>
 <textarea id="neuralText" rows="2" aria-label="Текст для нейросети">Над городом уже светало, когда я подошёл к окну.</textarea>
 <div class="row"><button id="evaluate" class="primary">Сравнить порядок слов</button><button id="analyzePage">Оценить открытую страницу</button><button hidden id="stop">Остановить</button></div>
 <div id="progress" role="status"></div>
-<p>На каждом шаге модель оценивает вероятность фактического токена. Чем меньше бит на одинаковый объём текста, тем легче его предсказать. Перед каждым абзацем контекст обнуляется. Полная страница может занять несколько минут.</p></details>
+<p>На каждом шаге модель оценивает вероятность фактического токена. Чем меньше бит на одинаковый объём текста, тем легче его предсказать. По умолчанию модель помнит предыдущие абзацы. Если текст длиннее окна в 4096 токенов, оно сдвигается. Режим «По абзацам» повторяет расчёт для первых 128 номеров. Выбор режима не меняет адреса страниц. Полная страница может занять несколько минут.</p></details>
 <p>Вавилон II · WASM. В начале лежат сборники миниатюр. Начала и порядок фрагментов меняются, отдельные абзацы могут повторяться. Читалка использует компактную модель продолжений по русской прозе и прогнозам dpp-gpt. В первом ряду порядок уточняет сама нейросеть. Первые страницы приходят из общего кеша. При переходе по небольшому номеру браузер может пополнить его. Введённый в поиск текст остаётся на устройстве.</p>
 </section>
 </main>

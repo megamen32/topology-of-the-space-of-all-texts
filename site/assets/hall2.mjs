@@ -1,3 +1,4 @@
+import {suggestions} from './suggestions.mjs'
 import {publicPage,warm} from './pool.mjs'
 import './preload.mjs'
 import {engine,limit} from './order2.mjs'
@@ -66,6 +67,7 @@ function run(book){
   }
   function display(rank,message='',result=book.open(rank)){
     shared=false
+    if(current!==undefined)stories.stop()
     if(current!==undefined && location.hash.startsWith('#v2-') && location.hash!=='#v2-'+rank)history.replaceState(null,'','#library')
     $('depth').value=result.k
     $('amount').textContent='Штраф · '+result.k
@@ -86,28 +88,38 @@ function run(book){
     if(!/^\d{1,9865}$/.test(s))throw Error('Введите целый неотрицательный номер до 9865 цифр.')
     return BigInt(s)
   }
+  function locate(text){
+    try{
+      if(!text)throw Error('Введите текст для поиска.')
+      const found=book.find(text)
+      if(display(found.rank).text!==found.text)throw Error('Номер не прошёл обратную проверку')
+      status.textContent='Нашли и восстановили по номеру · совпали все 4096 знаков с учётом пробелов.'
+    }catch(error){status.textContent=error.message}
+  }
+  const stories=suggestions(input,book,locate)
   function mode(text){
     byText=text
+    $('stories').hidden=!text
     $('byText').ariaPressed=String(text);$('byRank').ariaPressed=String(!text)
     input.value=''
     input.placeholder=text?'Напишите фразу, которую ещё никто не произносил…':'Введите номер, например 32'
     input.inputMode=text?'text':'numeric'
-    $('go').textContent=text?'Найти страницу →':'Открыть →'
+    $('go').textContent=text?'Найти как есть →':'Открыть →'
     input.oninput()
   }
-  input.oninput=()=>{$('hint').textContent=byText?[...input.value].length+' / 4096 · дополним справа пробелами':'От 0 до 2³²⁷⁶⁸ − 1'}
+  input.oninput=()=>{
+    stories.change()
+    $('hint').textContent=byText?[...input.value].length+' / 4096 · дополним справа пробелами':'От 0 до 2³²⁷⁶⁸ − 1'
+  }
   $('byText').onclick=()=>mode(true)
   $('byRank').onclick=()=>mode(false)
   mode(true)
   document.querySelector('form').onsubmit=e=>{
     e.preventDefault()
+    stories.stop()
     try{
-      if(byText){
-        if(!input.value)throw Error('Введите текст для поиска.')
-        const found=book.find(input.value)
-        if(display(found.rank).text!==found.text)throw Error('Номер не прошёл обратную проверку')
-        status.textContent='Нашли и восстановили по номеру · совпали все 4096 знаков с учётом пробелов.'
-      }else browse(parse(input.value.trim()))
+      if(byText)locate(input.value)
+      else browse(parse(input.value.trim()))
     }catch(error){status.textContent=error.message}
   }
   function changeLayer(k){

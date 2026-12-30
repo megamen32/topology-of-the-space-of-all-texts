@@ -118,3 +118,21 @@ h3{font:30px Babel;margin:36px 0 12px}
 #weights{font:13px system-ui;color:#c9b797;margin-bottom:12px}
 #extra{padding-bottom:18px}
 #gguf{max-width:100%;margin:0 16px 0 0;accent-color:var(--gold)}
+#stories{border-block:1px solid var(--hair);padding:14px 0}
+#stories button,#storyStatus{color:var(--gold);font-size:14px}
+#stories button:hover{color:var(--ink)}
+#stories input{accent-color:var(--gold)}
+#stories label{cursor:pointer}
+#library select{font:inherit;color:var(--ink);background:#11191c;border:1px solid var(--hair);padding:9px;border-radius:4px}
+#storyStatus{margin-top:8px;overflow-wrap:anywhere}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#choices>div{background:linear-gradient(125deg,#222524,#11191c);padding:16px;margin-top:12px;display:flex;flex-direction:column}
+#choices p{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:20px/1.45 Babel;color:var(--ink);max-height:13em;overflow:auto}
+#choices button{text-align:left;padding:6px 0}
+#choices p+button{margin-top:auto;border-top:1px solid var(--hair)}
+#choices .writing{grid-column:1/-1}
+#choices .writing p{max-width:none}
+@media(max-width:760px){#choices{grid-template-columns:100%;gap:0}#stories .row{justify-content:flex-start}}
+#choices p span:first-child{color:#c9b797}
+#draft:not(:empty){font:20px/1.45 Babel;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#choices .writing button:last-child{display:none}
